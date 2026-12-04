@@ -72,6 +72,11 @@ begin
   exception when insufficient_privilege then null; end;
   begin perform public.share_swimmer(v_swimmer, 'rls-check@example.test'); raise exception 'FAIL anon share';
   exception when insufficient_privilege then null; end;
+  select count(*) into n from public.championship_standards; if n = 0 then raise exception 'FAIL anon read championship_standards'; end if;
+  select count(*) into n from public.championships; if n = 0 then raise exception 'FAIL anon read championships'; end if;
+  select count(*) into n from public.championship_standard_kinds; if n = 0 then raise exception 'FAIL anon read championship_standard_kinds'; end if;
+  begin delete from public.championship_standards; raise exception 'FAIL anon delete championship standards';
+  exception when insufficient_privilege then null; end;
 
   -- non-editor account: no private read, no edits, no self-promotion
   reset role;
@@ -89,6 +94,8 @@ begin
   begin perform public.share_swimmer(v_swimmer, 'rls-check@example.test'); raise exception 'FAIL non-owner share';
   exception when insufficient_privilege then null; end;
   begin insert into public.swimmers (slug, display_name, owner_id) values ('stolen', 'x', v_admin); raise exception 'FAIL insert swimmer for someone else';
+  exception when insufficient_privilege then null; end;
+  begin delete from public.championship_standards; raise exception 'FAIL signed-in delete championship standards';
   exception when insufficient_privilege then null; end;
 
   -- owner shares; shared editor can now edit results but not the swimmer or meets

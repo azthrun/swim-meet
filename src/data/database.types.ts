@@ -41,6 +41,114 @@ export type Database = {
         }
         Relationships: []
       }
+      championship_standard_kinds: {
+        Row: {
+          code: string
+          name_en: string
+          name_zh: string
+          sort_order: number
+        }
+        Insert: {
+          code: string
+          name_en: string
+          name_zh: string
+          sort_order: number
+        }
+        Update: {
+          code?: string
+          name_en?: string
+          name_zh?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      championship_standards: {
+        Row: {
+          age_group_code: string
+          championship_code: string
+          event_id: number
+          gender_code: string
+          kind_code: string
+          time_cs: number
+        }
+        Insert: {
+          age_group_code: string
+          championship_code: string
+          event_id: number
+          gender_code: string
+          kind_code: string
+          time_cs: number
+        }
+        Update: {
+          age_group_code?: string
+          championship_code?: string
+          event_id?: number
+          gender_code?: string
+          kind_code?: string
+          time_cs?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "championship_standards_age_group_code_fkey"
+            columns: ["age_group_code"]
+            isOneToOne: false
+            referencedRelation: "age_groups"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "championship_standards_championship_code_fkey"
+            columns: ["championship_code"]
+            isOneToOne: false
+            referencedRelation: "championships"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "championship_standards_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "championship_standards_gender_code_fkey"
+            columns: ["gender_code"]
+            isOneToOne: false
+            referencedRelation: "genders"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "championship_standards_kind_code_fkey"
+            columns: ["kind_code"]
+            isOneToOne: false
+            referencedRelation: "championship_standard_kinds"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      championships: {
+        Row: {
+          code: string
+          name_en: string
+          name_zh: string
+          sort_order: number
+          starts_on: string
+        }
+        Insert: {
+          code: string
+          name_en: string
+          name_zh: string
+          sort_order: number
+          starts_on: string
+        }
+        Update: {
+          code?: string
+          name_en?: string
+          name_zh?: string
+          sort_order?: number
+          starts_on?: string
+        }
+        Relationships: []
+      }
       courses: {
         Row: {
           code: string
