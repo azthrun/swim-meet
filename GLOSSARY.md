@@ -68,6 +68,10 @@ The fastest motivational standard an official time reached, for the swimmer's ag
 **Standard gap**:
 The time a personal best is from the next standard level up. Shown to the swimmer's editors only: a time and its gap together name the age group and gender.
 
+**Championship standard**:
+A time set by a championship meet, such as Gulf Age Group Champs or TAGS, for an event, age group, and gender. The swimmer is measured at their age on the championship's first day. A qualifying standard enters the swimmer in the event; a bonus standard is a slower time that lets an already qualified swimmer add events. Separate from motivational standards.
+_Avoid_: Cut, qualifier
+
 ### People
 
 **Swimmer**:
