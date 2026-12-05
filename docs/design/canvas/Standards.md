@@ -29,9 +29,9 @@ here as `Standards*.dc.html` / `SwimStandards*.dc.html`; this file records the d
 - Results › By event cards (added after this draft, at the owner's request): the same button in
   the card's header, right after the personal best time. It opens the page for the personal
   best's result, not the latest; same eligibility, so never on relay cards. Its own tap target
-  over the card's button; the rest of the card (apart from the latest row's pencil) still opens the event details. aria-label
-  "Standards for the personal best: {event}" / "个人最佳成绩的达标情况：{event}", with the
-  course in {event}.
+  over the card's button; the rest of the card (apart from the latest row's pencil) still opens
+  the event details. aria-label "Standards for the personal best: {event}" /
+  "个人最佳成绩的达标情况：{event}", with the course in {event}.
 
 ## Page
 
