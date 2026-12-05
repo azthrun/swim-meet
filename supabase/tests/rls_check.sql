@@ -228,12 +228,15 @@ begin
   -- Result standards
   -- ---------------------------------------------------------------------------
   -- Back to the boy born 2015-01-01 with a 30.12 in the SCY 50 Freestyle at a meet that starts
-  -- 2026-01-10. Motivational: 11 on the meet's first day, so the six 11-12 levels. Championships
-  -- that start after the swim, in its course: Gulf SC AG 2026 (Qualifying 27.89) and TAGS SC 2027
-  -- (Qualifying, Bonus), both 11-12. TAGS LC 2027 is long course: none for this event.
+  -- 2026-01-10; v_entry's swim_date was moved to 2026-01-11 above, and the championship cutoff
+  -- uses swim_date. Motivational: 11 on the meet's first day, so the six 11-12 levels.
+  -- Championships that start after the swim, in its course: Gulf SC AG 2026 (Qualifying 27.89)
+  -- and TAGS SC 2027 (Qualifying, Bonus), both 11-12. TAGS LC 2027 is long course: none for this
+  -- event. Totals count only these sets, so a newly seeded championship does not break them.
   update public.swimmer_private set gender_code = 'M' where swimmer_id = v_swimmer;
   update public.results set official_time_cs = 3012 where entry_id = v_entry;
-  select count(*) into n from public.result_standards(v_entry); if n <> 9 then raise exception 'FAIL result standards count, got %', n; end if;
+  select count(*) into n from public.result_standards(v_entry) where championship_code is null or championship_code in ('GULF_SC_AG_2026', 'TAGS_SC_2027'); if n <> 9 then raise exception 'FAIL result standards count, got %', n; end if;
+  select count(*) into n from public.result_standards(v_entry) where championship_code = 'TAGS_LC_2027'; if n <> 0 then raise exception 'FAIL long course championship for a short course swim, got %', n; end if;
   select count(*) into n from public.result_standards(v_entry)
   where championship_code is null and level_code is not null and kind_code is null
     and age_group_code = '11_12' and gender_code = 'M' and age_on = '2026-01-10' and result_time_cs = 3012;
@@ -245,15 +248,17 @@ begin
   select count(*) into n from public.result_standards(v_entry)
   where championship_code = 'TAGS_SC_2027' and age_group_code = '11_12' and age_on = '2027-03-04';
   if n <> 2 then raise exception 'FAIL TAGS result standards, got %', n; end if;
-  -- each set takes its own age: born 2014-03-01 he is 11 on the meet's first day, 12 on the
-  -- Gulf meet's and 13 on TAGS'
-  update public.swimmer_private set date_of_birth = '2014-03-01' where swimmer_id = v_swimmer;
+  -- each set takes its own age: born 2013-12-01 he is 12 on the meet's first day (2026-01-10),
+  -- 13 on the Gulf meet's (2026-12-04, Qualifying 24.59) and 13 on TAGS' (2027-03-04)
+  update public.swimmer_private set date_of_birth = '2013-12-01' where swimmer_id = v_swimmer;
   select count(*) into n from public.result_standards(v_entry) where championship_code is null and age_group_code = '11_12'; if n <> 6 then raise exception 'FAIL motivational age on the meet''s first day'; end if;
-  select count(*) into n from public.result_standards(v_entry) where championship_code = 'GULF_SC_AG_2026' and age_group_code = '11_12'; if n <> 1 then raise exception 'FAIL Gulf age on its first day'; end if;
+  select count(*) into n from public.result_standards(v_entry) where championship_code = 'GULF_SC_AG_2026' and age_group_code = '13_14' and age_on = '2026-12-04' and time_cs = 2459; if n <> 1 then raise exception 'FAIL Gulf age on its first day'; end if;
   select count(*) into n from public.result_standards(v_entry) where championship_code = 'TAGS_SC_2027' and age_group_code = '13_14'; if n <> 2 then raise exception 'FAIL TAGS age on its first day'; end if;
   update public.swimmer_private set date_of_birth = '2015-01-01' where swimmer_id = v_swimmer;
-  -- a championship that starts on the day of the swim is left out
-  insert into public.meets (name, course_code, start_date, end_date) values ('RLS Check Late Meet', 'SCY', '2026-12-04', '2026-12-06') returning id into v_late_meet;
+  -- a championship that starts on the day of the swim is left out, even though it starts after
+  -- the meet's first day: the meet runs 2026-12-03 to 2026-12-06 and he swims 2026-12-04, Gulf's
+  -- first day, so only swim_date excludes Gulf
+  insert into public.meets (name, course_code, start_date, end_date) values ('RLS Check Late Meet', 'SCY', '2026-12-03', '2026-12-06') returning id into v_late_meet;
   insert into public.entries (swimmer_id, meet_id, course_code, event_id, swim_date) values (v_swimmer, v_late_meet, 'SCY', v_event, '2026-12-04') returning id into v_late_entry;
   insert into public.results (entry_id, official_time_cs) values (v_late_entry, 3012);
   select count(*) into n from public.result_standards(v_late_entry) where championship_code = 'GULF_SC_AG_2026'; if n <> 0 then raise exception 'FAIL championship on the day of the swim'; end if;
@@ -289,7 +294,7 @@ begin
   reset role;
   perform set_config('request.jwt.claims', json_build_object('sub', v_other, 'role', 'authenticated')::text, true);
   set local role authenticated;
-  select count(*) into n from public.result_standards(v_entry); if n <> 9 then raise exception 'FAIL shared editor result standards, got %', n; end if;
+  select count(*) into n from public.result_standards(v_entry) where championship_code is null or championship_code in ('GULF_SC_AG_2026', 'TAGS_SC_2027'); if n <> 9 then raise exception 'FAIL shared editor result standards, got %', n; end if;
   -- no rows without a date of birth
   reset role;
   perform set_config('request.jwt.claims', json_build_object('sub', v_admin, 'role', 'authenticated')::text, true);
