@@ -187,7 +187,8 @@ export function SwimmerResults() {
     ) : null
 
   // Editors only: the page gives away age group and gender (ADR 0002).
-  // `event` overrides the name in the label, e.g. to add the course where two cards share an event.
+  // `event` overrides the name in the label, e.g. to add the course, which the event's name leaves
+  // out (as the card's own label does via titleOf).
   const standardsLink = (
     entry: Entry,
     label = m.standardsForSwimNamed,
