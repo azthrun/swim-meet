@@ -1,6 +1,6 @@
 import { ChevronDown, ListFilter, Pencil, Timer, Users, X } from 'lucide-react'
-import { useId } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { useEffect, useId, useRef } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import {
   CourseBadge,
   Drop,
@@ -78,7 +78,6 @@ export function SwimmerResults() {
   // group, the filters (`only` is the single-event filter the personal bests grid links to), and
   // the event details modal (`event`, with `history` when its results list is toggled by hand).
   const [params, setParams] = useSearchParams()
-  const location = useLocation()
   // An event card shows its latest result; the chart and all results open in a modal.
   const details = useOverlayParam('event')
   const historyId = useId()
@@ -120,6 +119,21 @@ export function SwimmerResults() {
       (season === ALL || String(seasonOf(entry.swim_date)) === season) &&
       (eventId === ALL || String(entry.event_id) === eventId),
   )
+
+  // The modal shows only an event with a shown result. When its event goes (its last result cleared,
+  // or a link to an event filtered out or unknown), close it properly rather than leave a dead history
+  // step behind. Not while the time entry sheet is over it: stepping back would close the sheet.
+  const detailsGone =
+    details.value !== null && sheet.entryId === null && !shown.some((entry) => entry.event_id === Number(details.value))
+  // Closing lands a render later; this keeps the renders in between from stepping back twice.
+  const closedFrom = useRef<string | null>(null)
+  const search = params.toString()
+  useEffect(() => {
+    if (!detailsGone) closedFrom.current = null
+    if (!detailsGone || closedFrom.current === search) return
+    closedFrom.current = search
+    details.close(['history'])
+  }, [detailsGone, search, details])
 
   if (results.length === 0) {
     return (
@@ -320,12 +334,7 @@ export function SwimmerResults() {
     // A relay's results start open: it has no chart above them.
     const history = params.get('history')
     const historyOpen = history === null ? relay : history === '1'
-    const toggleHistory = () => {
-      const next = new URLSearchParams(params)
-      if (!historyOpen === relay) next.delete('history')
-      else next.set('history', historyOpen ? '0' : '1')
-      setParams(next, { replace: true, preventScrollReset: true, state: location.state })
-    }
+    const toggleHistory = () => details.setExtra('history', !historyOpen === relay ? null : historyOpen ? '0' : '1')
     const best = bests.best.get(id)
     const title = titleOf(id, detailsEntries)
     // A relay time is the team's, so it has no history to chart.

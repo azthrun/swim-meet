@@ -12,12 +12,15 @@ export function useOverlayParam(key: string) {
   // Set on the history entry this overlay pushed, so closing can step back over it.
   const opened = (location.state as { opened?: unknown } | null)?.opened === key
 
+  const write = (next: URLSearchParams, replace: boolean, pushed: boolean) =>
+    setParams(next, { replace, state: pushed ? { opened: key } : undefined, preventScrollReset: true })
+
   const go = (value: string | null, replace: boolean, pushed: boolean, drop: readonly string[] = []) => {
     const next = new URLSearchParams(params)
     for (const name of drop) next.delete(name)
     if (value) next.set(key, value)
     else next.delete(key)
-    setParams(next, { replace, state: pushed ? { opened: key } : undefined, preventScrollReset: true })
+    write(next, replace, pushed)
   }
 
   return {
@@ -26,6 +29,13 @@ export function useOverlayParam(key: string) {
     open: (value: string, drop?: readonly string[]) => go(value, false, true, drop),
     /** Moves to another value in place: the overlay stays one step of history deep. */
     advance: (value: string) => go(value, true, opened),
+    /** Sets or clears another parameter of this opening in place, still closable by one step back. */
+    setExtra: (name: string, value: string | null) => {
+      const next = new URLSearchParams(params)
+      if (value === null) next.delete(name)
+      else next.set(name, value)
+      write(next, true, opened)
+    },
     // Opened from a link there is no step to take back.
     close: (drop?: readonly string[]) => (opened ? navigate(-1) : go(null, true, false, drop)),
   }
