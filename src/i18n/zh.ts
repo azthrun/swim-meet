@@ -343,6 +343,7 @@ export const zh: Messages = {
   // Result standards page
   standards: '达标情况',
   standardsForSwimNamed: '本次成绩的达标情况：{event}',
+  standardsForBestNamed: '个人最佳成绩的达标情况：{event}',
   motivationalStandards: '激励标准',
   standardsGroup: '{gender} {ages}',
   boys: '男子',

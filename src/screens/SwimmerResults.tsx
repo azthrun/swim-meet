@@ -187,12 +187,12 @@ export function SwimmerResults() {
     ) : null
 
   // Editors only: the page gives away age group and gender (ADR 0002).
-  const standardsLink = (entry: Entry) =>
+  const standardsLink = (entry: Entry, label = m.standardsForSwimNamed, className = '') =>
     canEdit && hasStandards(entry, isRelay(entry, lookups), pending.has(entry.id)) ? (
       <Link
         to={`/entries/${entry.id}/standards`}
-        aria-label={fill(m.standardsForSwimNamed, { event: eventLabel(entry.event_id) })}
-        className={iconButtonClass}
+        aria-label={fill(label, { event: eventLabel(entry.event_id) })}
+        className={`${iconButtonClass} ${className}`}
       >
         <ListOrdered size={20} aria-hidden="true" />
       </Link>
@@ -311,10 +311,12 @@ export function SwimmerResults() {
       .map(([id, eventEntries]) => {
         const relay = isRelay(eventEntries[0]!, lookups)
         const best = bests.best.get(id)
+        // The personal best may be filtered out of the card's own results, so look in all of them.
+        const bestEntry = best && entries.find((entry) => entry.id === best.entryId)
         const latest = newestFirst(eventEntries)[0]!
         return (
           // The whole card opens the event's details; the content sits over the button and lets taps
-          // through, except on the edit button.
+          // through, except on the edit button and the personal best's standards link.
           <section
             key={id}
             className="relative overflow-hidden rounded-card border border-hairline bg-card has-[>button:hover]:bg-canvas"
@@ -336,15 +338,18 @@ export function SwimmerResults() {
                     <span className="basis-full type-caption text-muted">{m.relaysNeverCount}</span>
                   </>
                 ) : (
-                  <div className="ml-auto flex flex-col items-end">
-                    <span className="type-eyebrow text-muted uppercase">{m.personalBest}</span>
-                    {best ? (
-                      <span className="type-title tabular text-heading">{formatTime(best.timeCs)}</span>
-                    ) : (
-                      <span aria-label={m.noneYet} className="type-title text-faint">
-                        —
-                      </span>
-                    )}
+                  <div className="ml-auto flex items-center gap-xs">
+                    <div className="flex flex-col items-end">
+                      <span className="type-eyebrow text-muted uppercase">{m.personalBest}</span>
+                      {best ? (
+                        <span className="type-title tabular text-heading">{formatTime(best.timeCs)}</span>
+                      ) : (
+                        <span aria-label={m.noneYet} className="type-title text-faint">
+                          —
+                        </span>
+                      )}
+                    </div>
+                    {bestEntry ? standardsLink(bestEntry, m.standardsForBestNamed, 'pointer-events-auto') : null}
                   </div>
                 )}
               </div>
