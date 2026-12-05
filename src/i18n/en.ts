@@ -354,6 +354,26 @@ export const en = {
   homeScreenAdd: '2. Choose “Add to Home Screen”.',
   homeScreenOpen: '3. Open Swim Meet from your Home Screen and tap the bell again.',
   homeScreenNeeds: 'Needs iOS 16.4 or later.',
+  // Result standards page
+  standards: 'Standards',
+  standardsForSwimNamed: 'Standards for this swim: {event}',
+  motivationalStandards: 'Motivational standards',
+  standardsGroup: '{gender} {ages}',
+  boys: 'Boys',
+  girls: 'Girls',
+  ageRange: '{min}–{max}',
+  ageAndUnder: '{max} & under',
+  basisMeetFirstDay: '{group} · age on the meet’s first day',
+  basisOnDate: '{group} · age on {date}',
+  thisSwim: 'This swim',
+  thisSwimTime: 'This swim, {time}',
+  standardUnder: '{delta} under',
+  standardToGo: '{delta} to go',
+  standardsNeedProfile: 'Add a birth date and gender in swimmer settings to see standards',
+  standardsNeedProfileOwner: 'Ask the swimmer’s owner to add a birth date and gender in swimmer settings to see standards',
+  settings: 'Settings',
+  noStandardsTitle: 'No standards for this swim',
+  noStandardsBody: 'Standards apply to official, individual swims in events and age groups that have them.',
 }
 
 export type Messages = typeof en

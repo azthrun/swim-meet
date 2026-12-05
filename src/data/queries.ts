@@ -1,6 +1,7 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, type QueryKey } from '@tanstack/react-query'
 import type { AccessFacts } from '../lib/permissions'
 import type { SwimmerEditors } from '../lib/sharing'
+import type { ResultStandardRow } from '../lib/resultStandards'
 import type { StandardGapRow, StandardLevelRow } from '../lib/standards'
 import type { Tables } from './database.types'
 import { supabase } from './supabase'
@@ -12,6 +13,9 @@ export type ResultStatus = Tables<'result_statuses'>
 export type Event = Tables<'events'>
 export type StandardLevel = Tables<'standard_levels'>
 export type Gender = Tables<'genders'>
+export type AgeGroup = Tables<'age_groups'>
+export type Championship = Tables<'championships'>
+export type ChampionshipStandardKind = Tables<'championship_standard_kinds'>
 export type Swimmer = Pick<Tables<'swimmers'>, 'id' | 'slug' | 'display_name' | 'display_name_zh'>
 export type Meet = Pick<
   Tables<'meets'>,
@@ -88,6 +92,10 @@ async function fetchLookups(): Promise<Lookups> {
     level: new Map(levels.map((r) => [r.code, r])),
   }
 }
+
+/** Queries written by migrations only: a save never changes them, so it never refetches them. */
+const MIGRATION_ONLY = new Set<unknown>(['lookups', 'standards-lookups'])
+export const isMigrationOnly = (queryKey: QueryKey) => MIGRATION_ONLY.has(queryKey[0])
 
 /** Fixed vocabulary and the event catalog. Written by migrations only, so cached for the visit. */
 export function useLookups() {
@@ -229,6 +237,20 @@ export function useStandardGaps(userId: string | undefined, swimmerId: string | 
   })
 }
 
+/**
+ * Every standard one result is measured against, for the result standards page. For editors
+ * only: the rows name the age group and gender, so the database answers anyone else with nothing.
+ */
+export function useResultStandards(userId: string | undefined, entryId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: [ACCOUNT_KEY, userId, 'result-standards', entryId],
+    enabled: enabled && userId !== undefined,
+    // The generated types read every column as set; a set's code columns are null by design.
+    queryFn: async (): Promise<ResultStandardRow[]> =>
+      supabase.rpc('result_standards', { p_entry_id: entryId }).then(unwrap) as Promise<ResultStandardRow[]>,
+  })
+}
+
 /** Date of birth and gender. Resolves to null when none are recorded yet. */
 export function useSwimmerPrivate(userId: string | undefined, swimmerId: string | undefined) {
   return useQuery({
@@ -297,5 +319,32 @@ export function useGenders(enabled: boolean) {
     enabled,
     staleTime: Infinity,
     queryFn: async (): Promise<Gender[]> => supabase.from('genders').select('*').order('sort_order').then(unwrap),
+  })
+}
+
+export type StandardsLookups = {
+  ageGroup: Map<string, AgeGroup>
+  championship: Map<string, Championship>
+  kind: Map<string, ChampionshipStandardKind>
+}
+
+/** Names for the result standards page. Written by migrations only, so cached for the visit. */
+export function useStandardsLookups(enabled: boolean) {
+  return useQuery({
+    queryKey: ['standards-lookups'],
+    enabled,
+    staleTime: Infinity,
+    queryFn: async (): Promise<StandardsLookups> => {
+      const [ageGroups, championships, kinds] = await Promise.all([
+        supabase.from('age_groups').select('*').then(unwrap),
+        supabase.from('championships').select('*').then(unwrap),
+        supabase.from('championship_standard_kinds').select('*').then(unwrap),
+      ])
+      return {
+        ageGroup: new Map(ageGroups.map((r) => [r.code, r])),
+        championship: new Map(championships.map((r) => [r.code, r])),
+        kind: new Map(kinds.map((r) => [r.code, r])),
+      }
+    },
   })
 }

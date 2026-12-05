@@ -8,7 +8,7 @@ import { baseForSave, decideResultWrite, readStoredPending, resultOfDraft, type 
 import { saveErrorKind, saveErrorMessage } from '../lib/saveErrors'
 import { writeResult } from './mutations'
 import { PendingResultsContext, type PendingResults, type SaveResult } from './PendingResultsContext'
-import type { Entry, MeetWithEntries, Result } from './queries'
+import { isMigrationOnly, type Entry, type MeetWithEntries, type Result } from './queries'
 
 const STORAGE_KEY = 'swim-meet.unsaved-results'
 const LAST_SAVED_MS = 3500
@@ -79,7 +79,7 @@ export function PendingResultsProvider({ children }: { children: ReactNode }) {
       }
       patchCachedResult(queryClient, entryId, next)
       change(others)
-      void queryClient.invalidateQueries({ predicate: (query) => query.queryKey[0] !== 'lookups' })
+      void queryClient.invalidateQueries({ predicate: (query) => !isMigrationOnly(query.queryKey) })
       const message = fill(next ? m.resultSaved : m.resultCleared, { label: labelOf(record) })
       toast(message)
       setLastSaved({ id: Date.now(), message })

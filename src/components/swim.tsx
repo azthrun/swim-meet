@@ -172,7 +172,8 @@ export function PendingMark({
   if (state === 'saving') {
     return (
       <span role="status" className="inline-flex items-center gap-xxs type-caption text-secondary">
-        <LoaderCircle size={16} aria-hidden="true" className="flex-none animate-spin" />
+        {/* Spinning makes it a layer of its own; let taps through to a card button laid under it. */}
+        <LoaderCircle size={16} aria-hidden="true" className="pointer-events-none flex-none animate-spin" />
         {m.saving}
       </span>
     )
