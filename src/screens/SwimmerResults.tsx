@@ -1,6 +1,7 @@
 import { ChevronDown, ListFilter, Pencil, Timer, Users, X } from 'lucide-react'
 import { useEffect, useId, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
 import {
   CourseBadge,
   Drop,
@@ -72,6 +73,7 @@ export function SwimmerResults() {
   const { swimmer, entries, loadedEntries, lookups, bests, standards, canEdit } = useSwimmerContext()
   const { m, lang, fill, name, pick } = useI18n()
   const { pending } = usePendingResults()
+  const { status, accessLoading } = useAuth()
   const sheet = useSheetEntry()
   const eventLabel = useEventLabel(lookups)
   // All of this screen's view lives in the query, so back from another page lands on it unchanged:
@@ -123,8 +125,13 @@ export function SwimmerResults() {
   // The modal shows only an event with a shown result. When its event goes (its last result cleared,
   // or a link to an event filtered out or unknown), close it properly rather than leave a dead history
   // step behind. Not while the time entry sheet is shown over it: stepping back would close the sheet.
+  // Nor while a linked sheet may yet show: until the session and access are in, an editor reads as not one.
+  const sheetPending = sheet.entryId !== null && (status === 'loading' || accessLoading)
   const detailsGone =
-    details.value !== null && sheetEntry === undefined && !shown.some((entry) => entry.event_id === Number(details.value))
+    details.value !== null &&
+    sheetEntry === undefined &&
+    !sheetPending &&
+    !shown.some((entry) => entry.event_id === Number(details.value))
   // Closing lands a render later; this keeps the renders in between from stepping back twice.
   const closedFrom = useRef<string | null>(null)
   const search = params.toString()
