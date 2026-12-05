@@ -187,11 +187,17 @@ export function SwimmerResults() {
     ) : null
 
   // Editors only: the page gives away age group and gender (ADR 0002).
-  const standardsLink = (entry: Entry, label = m.standardsForSwimNamed, className = '') =>
+  // `event` overrides the name in the label, e.g. to add the course where two cards share an event.
+  const standardsLink = (
+    entry: Entry,
+    label = m.standardsForSwimNamed,
+    className = '',
+    event = eventLabel(entry.event_id),
+  ) =>
     canEdit && hasStandards(entry, isRelay(entry, lookups), pending.has(entry.id)) ? (
       <Link
         to={`/entries/${entry.id}/standards`}
-        aria-label={fill(label, { event: eventLabel(entry.event_id) })}
+        aria-label={fill(label, { event })}
         className={`${iconButtonClass} ${className}`}
       >
         <ListOrdered size={20} aria-hidden="true" />
@@ -263,7 +269,8 @@ export function SwimmerResults() {
       })
 
   // One event's results as a list row; `linkMeet` is off on the card, where the whole card is a
-  // button, so the card gets no meet link and no standards link: those are in its modal.
+  // button, so the card's latest-result row gets no meet link and no standards link: those are in
+  // its modal. The card's header links the personal best's standards instead.
   const eventRow = (entry: Entry, relay: boolean, linkMeet: boolean) => {
     const note = notes(entry)
     const meetLine = `${formatDate(entry.swim_date, lang)} · ${pick(entry.meet.name, entry.meet.name_zh)}`
@@ -349,7 +356,14 @@ export function SwimmerResults() {
                         </span>
                       )}
                     </div>
-                    {bestEntry ? standardsLink(bestEntry, m.standardsForBestNamed, 'pointer-events-auto') : null}
+                    {bestEntry
+                      ? standardsLink(
+                          bestEntry,
+                          m.standardsForBestNamed,
+                          'pointer-events-auto',
+                          titleOf(id, eventEntries),
+                        )
+                      : null}
                   </div>
                 )}
               </div>
