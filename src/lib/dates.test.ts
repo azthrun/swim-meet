@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDate, formatDateRange, formatDateRangeWithDays, formatDay } from './dates'
+import { formatDate, formatDateRange, formatDateRangeWithDays, formatDay, formatFullDate } from './dates'
 
 const today = '2026-10-11'
 
@@ -32,5 +32,12 @@ describe('date formatting', () => {
     expect(formatDate('2025-11-15', 'en', today)).toBe('Nov 15, 2025')
     expect(formatDate('2025-11-15', 'zh', today)).toBe('2025年11月15日')
     expect(formatDateRange('2025-11-15', '2025-11-16', 'en', today)).toBe('Nov 15–16, 2025')
+  })
+})
+
+describe('formatFullDate', () => {
+  it('always gives the year, even in the current one', () => {
+    expect(formatFullDate('2026-12-04', 'en')).toBe('Dec 4, 2026')
+    expect(formatFullDate('2026-12-04', 'zh')).toBe('2026年12月4日')
   })
 })

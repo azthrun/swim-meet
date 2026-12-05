@@ -43,6 +43,11 @@ export function formatDate(iso: string, lang: Lang, today = todayIso()): string 
   return withYear(monthDay(iso, lang), iso, lang, today)
 }
 
+/** "Dec 4, 2026" / "2026年12月4日": with the year whatever the year, for a date that names a deadline. */
+export function formatFullDate(iso: string, lang: Lang): string {
+  return withYear(monthDay(iso, lang), iso, lang, '')
+}
+
 /** "Sat, Nov 14" / "11月14日 周六"; `long` gives "Saturday, Nov 14". */
 export function formatDay(iso: string, lang: Lang, long = false, today = todayIso()): string {
   const text =

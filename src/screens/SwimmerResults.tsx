@@ -1,4 +1,4 @@
-import { ChevronDown, ListFilter, Pencil, Timer, Users, X } from 'lucide-react'
+import { ChevronDown, ListFilter, ListOrdered, Pencil, Timer, Users, X } from 'lucide-react'
 import { useEffect, useId, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
@@ -35,6 +35,7 @@ import {
 } from '../lib/entries'
 import { TIMED_FINAL } from '../lib/entryForms'
 import { SWUM } from '../lib/personalBests'
+import { hasStandards } from '../lib/resultStandards'
 import { seasonLabel, seasonOf } from '../lib/season'
 import { shownLevel } from '../lib/standards'
 import { formatTime } from '../lib/time'
@@ -185,6 +186,25 @@ export function SwimmerResults() {
       </button>
     ) : null
 
+  // Editors only: the page gives away age group and gender (ADR 0002).
+  const standardsLink = (entry: Entry) =>
+    canEdit && hasStandards(entry, isRelay(entry, lookups), pending.has(entry.id)) ? (
+      <Link
+        to={`/entries/${entry.id}/standards`}
+        aria-label={fill(m.standardsForSwimNamed, { event: eventLabel(entry.event_id) })}
+        className={iconButtonClass}
+      >
+        <ListOrdered size={20} aria-hidden="true" />
+      </Link>
+    ) : null
+  // Before the pencil, so the pencil keeps the edge.
+  const rowActions = (entry: Entry, withStandards: boolean) => (
+    <span className="flex items-center gap-xxs">
+      {withStandards ? standardsLink(entry) : null}
+      {editButton(entry)}
+    </span>
+  )
+
   const byMeet = () =>
     [...groupBy(shown, (entry) => entry.meet_id).values()]
       .sort((a, b) => b[0]!.meet.start_date.localeCompare(a[0]!.meet.start_date))
@@ -221,7 +241,7 @@ export function SwimmerResults() {
                     {canEdit ? (
                       <div className="flex items-center justify-between gap-sm">
                         {badges(entry, true) ?? <span />}
-                        {editButton(entry)}
+                        {rowActions(entry, true)}
                       </div>
                     ) : (
                       badges(entry, true)
@@ -240,7 +260,8 @@ export function SwimmerResults() {
         )
       })
 
-  // One event's results as a list row; `linkMeet` is off on the card, where the whole card is a button.
+  // One event's results as a list row; `linkMeet` is off on the card, where the whole card is a
+  // button, so the card gets no meet link and no standards link: those are in its modal.
   const eventRow = (entry: Entry, relay: boolean, linkMeet: boolean) => {
     const note = notes(entry)
     const meetLine = `${formatDate(entry.swim_date, lang)} · ${pick(entry.meet.name, entry.meet.name_zh)}`
@@ -262,7 +283,7 @@ export function SwimmerResults() {
         </div>
         <div className="flex flex-col items-end gap-xs">
           <Outcome entry={entry} relay={relay} />
-          {editButton(entry)}
+          {rowActions(entry, linkMeet)}
         </div>
       </div>
     )

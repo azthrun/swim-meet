@@ -10,6 +10,7 @@ import { MeetScreen } from './screens/Meet'
 import { EditMeet } from './screens/MeetForm'
 import { EditProfile } from './screens/EditProfile'
 import { NotFound } from './screens/NotFound'
+import { ResultStandards } from './screens/ResultStandards'
 import { SignIn } from './screens/SignIn'
 import { SwimmerScreen } from './screens/Swimmer'
 import { SwimmerPersonalBests } from './screens/SwimmerPersonalBests'
@@ -48,6 +49,7 @@ const router = createHashRouter(
       <Route path="meets/:meetId/edit" element={<EditMeet />} />
       <Route path="entries/new" element={<AddEntries />} />
       <Route path="entries/:entryId/edit" element={<EditEntry />} />
+      <Route path="entries/:entryId/standards" element={<ResultStandards />} />
       <Route path="*" element={<NotFound />} />
     </Route>,
   ),

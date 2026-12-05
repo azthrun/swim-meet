@@ -84,6 +84,10 @@
   font: var(--type-display-1);
   letter-spacing: var(--tracking-display-1);
 }
+@utility type-display-2 {
+  font: var(--type-display-2);
+  letter-spacing: var(--tracking-display-2);
+}
 @utility type-title {
   font: var(--type-title);
   letter-spacing: var(--tracking-title);

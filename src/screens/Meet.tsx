@@ -1,4 +1,4 @@
-import { CalendarPlus, ChevronLeft, ChevronRight, Pencil, Plus, Pointer } from 'lucide-react'
+import { CalendarPlus, ChevronLeft, ChevronRight, ListOrdered, Pencil, Plus, Pointer } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
@@ -27,6 +27,7 @@ import { formatDateRangeWithDays, formatDay } from '../lib/dates'
 import { byMeetOrder, dropAgainstSeed, groupBy, isRelay, personalBestBadge, personalBestsOf } from '../lib/entries'
 import { SWUM, type PersonalBests } from '../lib/personalBests'
 import { canEditEntries, canEditMeet } from '../lib/permissions'
+import { hasStandards } from '../lib/resultStandards'
 import { nextEntryAfter, withPendingResults, type PendingResult } from '../lib/results'
 import { formatTime } from '../lib/time'
 import { NotFoundState } from './NotFound'
@@ -59,6 +60,7 @@ function EntryCard({
   bests,
   pending,
   onOpen,
+  canSeeStandards,
 }: {
   entry: Entry
   lookups: Lookups
@@ -69,6 +71,8 @@ function EntryCard({
   pending: PendingResult['state'] | undefined
   /** Opens the time entry sheet. Set for editors of this entry's swimmer only. */
   onOpen: (() => void) | undefined
+  /** Shows the link to the result standards page. Editors only: the page gives away age group and gender. */
+  canSeeStandards: boolean
 }) {
   const { m, fill, name, pick } = useI18n()
   const eventLabel = useEventLabel(lookups)
@@ -78,6 +82,7 @@ function EntryCard({
   const note = result?.notes || entry.notes
   const drop = dropAgainstSeed(entry)
   const badge = personalBestBadge(entry, bests)
+  const standards = canSeeStandards && hasStandards(entry, relay, pending !== undefined)
 
   const seed =
     entry.seed_time_cs === null ? (
@@ -137,11 +142,21 @@ function EntryCard({
           />
         </div>
       )}
-      {drop === null && !badge && !pending ? null : (
+      {drop === null && !badge && !pending && !standards ? null : (
         <div className="flex flex-wrap items-center gap-sm">
           {drop === null ? null : <Drop deltaCs={drop} />}
           <PersonalBestBadge badge={badge} />
           <PendingMark state={pending} tappable={onOpen !== undefined} />
+          {standards ? (
+            // Its own tap target, laid above the card's button.
+            <Link
+              to={`/entries/${entry.id}/standards`}
+              aria-label={fill(m.standardsForSwimNamed, { event: eventLabel(entry.event_id) })}
+              className={`relative z-10 ml-auto ${iconButtonClass}`}
+            >
+              <ListOrdered size={20} aria-hidden="true" />
+            </Link>
+          ) : null}
         </div>
       )}
       {/* The whole card is the target, laid over it so the card keeps its own markup. */}
@@ -305,6 +320,7 @@ export function MeetScreen() {
                       bests={bests?.get(entry.swimmer_id)}
                       pending={pending.get(entry.id)?.state}
                       onOpen={editable(entry) ? () => sheet.open(entry.id) : undefined}
+                      canSeeStandards={editable(entry)}
                     />
                   ))}
                 </div>
