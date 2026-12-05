@@ -296,6 +296,9 @@ begin
   set local role authenticated;
   update public.swimmer_private set date_of_birth = null where swimmer_id = v_swimmer;
   select count(*) into n from public.result_standards(v_entry); if n <> 0 then raise exception 'FAIL result standards without date of birth'; end if;
+  -- ... or without a gender
+  update public.swimmer_private set date_of_birth = '2015-01-01', gender_code = null where swimmer_id = v_swimmer;
+  select count(*) into n from public.result_standards(v_entry); if n <> 0 then raise exception 'FAIL result standards without gender'; end if;
 
   reset role;
   raise notice 'RLS check passed';
