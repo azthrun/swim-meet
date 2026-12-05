@@ -357,6 +357,7 @@ export const en = {
   // Result standards page
   standards: 'Standards',
   standardsForSwimNamed: 'Standards for this swim: {event}',
+  standardsForBestNamed: 'Standards for the personal best: {event}',
   motivationalStandards: 'Motivational standards',
   standardsGroup: '{gender} {ages}',
   boys: 'Boys',

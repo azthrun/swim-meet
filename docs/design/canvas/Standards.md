@@ -16,7 +16,7 @@ here as `Standards*.dc.html` / `SwimStandards*.dc.html`; this file records the d
 ## Entry point (editors only)
 
 - DreamBig IconButton, Lucide `ListOrdered`, `on-light`, 44px. Its own tap target: a row or card
-  tap still opens time entry.
+  tap still opens what it opened before (time entry; on a by-event card, the event details).
 - Label: "Standards for this swim" / "本次成绩的达标情况"; the aria-label adds the event
   ("Standards for this swim: 50 Freestyle").
 - Shown only on **official, swum, individual** results. Live-only, DQ / No Show / Scratched and
@@ -26,6 +26,12 @@ here as `Standards*.dc.html` / `SwimStandards*.dc.html`; this file records the d
 - Meet editor cards have no pencil (the card opens time entry). The button sits alone at the
   card's bottom right, in the drop row. The card becomes a `div` holding the link (title, Live /
   Official grid) plus that row, so no interactive element is nested in the link.
+- Results › By event cards (added after this draft, at the owner's request): the same button in
+  the card's header, right after the personal best time. It opens the page for the personal
+  best's result, not the latest; same eligibility, so never on relay cards. Its own tap target
+  over the card's button; the rest of the card (apart from the latest row's pencil) still opens
+  the event details. aria-label "Standards for the personal best: {event}" /
+  "个人最佳成绩的达标情况：{event}", with the course in {event}.
 
 ## Page
 
