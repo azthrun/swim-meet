@@ -1,6 +1,6 @@
 import { ChevronDown, ListFilter, Pencil, Timer, Users, X } from 'lucide-react'
-import { useId, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useId } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import {
   CourseBadge,
   Drop,
@@ -17,6 +17,7 @@ import { Modal } from '../components/feedback'
 import { TimeChart } from '../components/TimeChart'
 import { TimeEntrySheet } from '../components/TimeEntrySheet'
 import { buttonClass, EmptyState, FilterSelect, iconButtonClass, Segmented, type Option } from '../components/ui'
+import { useOverlayParam } from '../components/useOverlayParam'
 import { useSheetEntry } from '../components/useSheetEntry'
 import { usePendingResults } from '../data/PendingResultsContext'
 import type { Entry } from '../data/queries'
@@ -73,24 +74,28 @@ export function SwimmerResults() {
   const { pending } = usePendingResults()
   const sheet = useSheetEntry()
   const eventLabel = useEventLabel(lookups)
+  // All of this screen's view lives in the query, so back from another page lands on it unchanged:
+  // group, the filters (`only` is the single-event filter the personal bests grid links to), and
+  // the event details modal (`event`, with `history` when its results list is toggled by hand).
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
   // An event card shows its latest result; the chart and all results open in a modal.
-  const [details, setDetails] = useState<{ eventId: number; historyOpen: boolean } | null>(null)
+  const details = useOverlayParam('event')
   const historyId = useId()
 
   const group = params.get('group') === 'event' ? 'event' : 'meet'
   const course = params.get('course') ?? ALL
   const stroke = params.get('stroke') ?? ALL
   const season = params.get('season') ?? ALL
-  const eventId = params.get('event') ?? ALL
+  const eventId = params.get('only') ?? ALL
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(params)
     if (value === ALL || (key === 'group' && value === 'meet')) next.delete(key)
     else next.set(key, value)
     // Picking a course or stroke by hand leaves the single-event view.
-    if (key === 'course' || key === 'stroke') next.delete('event')
-    setParams(next, { replace: true })
+    if (key === 'course' || key === 'stroke') next.delete('only')
+    setParams(next, { replace: true, preventScrollReset: true })
   }
 
   // Editors only. The sheet works from the entry as loaded, and has no "next" outside a meet.
@@ -272,7 +277,7 @@ export function SwimmerResults() {
           >
             <button
               type="button"
-              onClick={() => setDetails({ eventId: id, historyOpen: relay })}
+              onClick={() => details.open(String(id), ['history'])}
               aria-label={fill(m.showDetailsNamed, { event: titleOf(id, eventEntries) })}
               className="absolute inset-0 cursor-pointer rounded-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
             />
@@ -306,16 +311,26 @@ export function SwimmerResults() {
       })
   }
 
-  const detailsEntries = details ? eventGroups.get(details.eventId) : undefined
+  const detailsId = Number(details.value)
+  const detailsEntries = details.value ? eventGroups.get(detailsId) : undefined
   const detailsModal = () => {
-    if (!details || !detailsEntries) return null
-    const id = details.eventId
+    if (!detailsEntries) return null
+    const id = detailsId
     const relay = isRelay(detailsEntries[0]!, lookups)
+    // A relay's results start open: it has no chart above them.
+    const history = params.get('history')
+    const historyOpen = history === null ? relay : history === '1'
+    const toggleHistory = () => {
+      const next = new URLSearchParams(params)
+      if (!historyOpen === relay) next.delete('history')
+      else next.set('history', historyOpen ? '0' : '1')
+      setParams(next, { replace: true, preventScrollReset: true, state: location.state })
+    }
     const best = bests.best.get(id)
     const title = titleOf(id, detailsEntries)
     // A relay time is the team's, so it has no history to chart.
     const points = relay ? [] : chartPointsOf(detailsEntries, bests)
-    const close = () => setDetails(null)
+    const close = () => details.close(['history'])
     return (
       <Modal
         title={title}
@@ -349,8 +364,8 @@ export function SwimmerResults() {
         )}
         <button
           type="button"
-          onClick={() => setDetails({ ...details, historyOpen: !details.historyOpen })}
-          aria-expanded={details.historyOpen}
+          onClick={toggleHistory}
+          aria-expanded={historyOpen}
           aria-controls={historyId}
           className="flex items-center justify-between gap-sm border-t border-hairline pt-sm type-title text-heading"
         >
@@ -358,10 +373,10 @@ export function SwimmerResults() {
           <ChevronDown
             size={20}
             aria-hidden="true"
-            className={`flex-none transition-transform ${details.historyOpen ? 'rotate-180' : ''}`}
+            className={`flex-none transition-transform ${historyOpen ? 'rotate-180' : ''}`}
           />
         </button>
-        <ol id={historyId} hidden={!details.historyOpen}>
+        <ol id={historyId} hidden={!historyOpen}>
           {newestFirst(detailsEntries).map((entry) => (
             <li key={entry.id} className="border-t border-hairline py-sm first:border-t-0 first:pt-0">
               {eventRow(entry, relay, true)}
@@ -403,7 +418,7 @@ export function SwimmerResults() {
           options={[all, ...seasons.map((year) => ({ value: String(year), label: seasonLabel(year) }))]}
         />
         {eventId === ALL ? null : (
-          <button type="button" onClick={() => set('event', ALL)} className={buttonClass('secondary')}>
+          <button type="button" onClick={() => set('only', ALL)} className={buttonClass('secondary')}>
             {fill(m.labelValue, { label: m.filterEvent, value: eventLabel(Number(eventId)) })}
             <X size={18} aria-label={m.clearFilters} />
           </button>
@@ -417,7 +432,7 @@ export function SwimmerResults() {
             filtered ? (
               <button
                 type="button"
-                onClick={() => setParams(group === 'event' ? { group } : {}, { replace: true })}
+                onClick={() => setParams(group === 'event' ? { group } : {}, { replace: true, preventScrollReset: true })}
                 className={buttonClass('primary')}
               >
                 {m.clearFilters}

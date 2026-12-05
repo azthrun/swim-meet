@@ -42,7 +42,7 @@ export function SwimmerPersonalBests() {
       <Segmented
         label={m.course}
         value={course.code}
-        onChange={(code) => setParams({ course: code }, { replace: true })}
+        onChange={(code) => setParams({ course: code }, { replace: true, preventScrollReset: true })}
         options={lookups.courses.map((c) => ({ value: c.code, label: c.code, title: name(c) }))}
       />
       <div className="flex items-baseline gap-xs">
@@ -97,7 +97,7 @@ export function SwimmerPersonalBests() {
                   return (
                     <td key={distance} className={`p-0 align-top ${border}`}>
                       <Link
-                        to={`/swimmers/${swimmer.slug}/results?group=event&event=${event.id}`}
+                        to={`/swimmers/${swimmer.slug}/results?group=event&only=${event.id}`}
                         className="flex min-h-16 flex-col items-start gap-xxs px-sm py-xs text-heading no-underline"
                       >
                         {best ? (

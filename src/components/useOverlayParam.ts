@@ -1,0 +1,32 @@
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+
+/**
+ * A sheet or modal kept open by one query parameter, so the phone's back gesture closes it
+ * instead of leaving the screen behind it, and coming back to the screen reopens it.
+ * Opening and closing never move the page's scroll.
+ */
+export function useOverlayParam(key: string) {
+  const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const navigate = useNavigate()
+  // Set on the history entry this overlay pushed, so closing can step back over it.
+  const opened = (location.state as { opened?: unknown } | null)?.opened === key
+
+  const go = (value: string | null, replace: boolean, pushed: boolean, drop: readonly string[] = []) => {
+    const next = new URLSearchParams(params)
+    for (const name of drop) next.delete(name)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    setParams(next, { replace, state: pushed ? { opened: key } : undefined, preventScrollReset: true })
+  }
+
+  return {
+    value: params.get(key),
+    /** Opens on `value`, clearing `drop`: parameters that belong to the overlay's previous opening. */
+    open: (value: string, drop?: readonly string[]) => go(value, false, true, drop),
+    /** Moves to another value in place: the overlay stays one step of history deep. */
+    advance: (value: string) => go(value, true, opened),
+    // Opened from a link there is no step to take back.
+    close: (drop?: readonly string[]) => (opened ? navigate(-1) : go(null, true, false, drop)),
+  }
+}

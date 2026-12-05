@@ -1,6 +1,6 @@
 import { CircleUser, LogOut, RotateCw, Trash2, UserPen } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Link, Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { usePendingResults } from '../data/PendingResultsContext'
 import { PendingResultsProvider } from '../data/PendingResultsProvider'
@@ -224,6 +224,10 @@ export function Layout() {
           <UnsavedResults />
           <Outlet />
         </div>
+        {/* A new page starts at the top; back and forward return to where that page was left.
+            A change that only opens a sheet or modal, or sets a filter, keeps the scroll
+            (preventScrollReset). */}
+        <ScrollRestoration />
       </PendingResultsProvider>
     </ToastProvider>
   )
