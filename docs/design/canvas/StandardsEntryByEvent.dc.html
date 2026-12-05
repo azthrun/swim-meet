@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Standards entry · Results by event · details modal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/dreambigdesignsystem_59eada/styles.css">
+<link rel="stylesheet" href="ds/dreambigdesignsystem_59eada/tokens/fonts.css">
+<link rel="stylesheet" href="ds/dreambigdesignsystem_59eada/tokens/colors.css">
+<link rel="stylesheet" href="ds/dreambigdesignsystem_59eada/tokens/typography.css">
+<link rel="stylesheet" href="ds/dreambigdesignsystem_59eada/tokens/spacing.css">
+<link rel="stylesheet" href="ds/dreambigdesignsystem_59eada/tokens/radius.css">
+<link rel="stylesheet" href="ds/dreambigdesignsystem_59eada/tokens/elevation.css">
+<link rel="stylesheet" href="ds/dreambigdesignsystem_59eada/tokens/motion.css">
+<link rel="stylesheet" href="ds/dreambigdesignsystem_59eada/tokens/base.css">
+<script src="/_blob/618d86b92ca8d894604b56ae1d973a10"></script>
+<script src="ds/dreambigdesignsystem_59eada/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;display=swap">
+<style>
+body{margin:0}
+/* NEW (proposed): DreamBig has only "lnum". Times need tabular figures. */
+:root{--font-features-tabular:"lnum" 1,"tnum" 1}
+a{color:var(--text-link)}a:hover{color:var(--color-primary-active)}
+</style>
+</helmet>
+<div style="width: 390px; height: 1150px; box-sizing: border-box; position: relative; background: var(--canvas); color: var(--text-body); font-family: var(--font-sans); font-feature-settings: var(--font-features); display: flex; flex-direction: column; overflow: hidden;">
+
+  <header style="display: flex; align-items: center; gap: var(--space-sm); height: 60px; padding: 0 var(--space-md); background: var(--surface-card); border-bottom: 1px solid var(--border-hairline); flex: none;">
+    <a href="HomeEditor.dc.html" style="flex: 1; font-weight: var(--weight-bold); font-size: var(--size-title); line-height: 1; letter-spacing: -0.8px; color: var(--text-heading); text-decoration: none;">Swim Meet</a>
+    <div role="group" aria-label="Language" style="display: inline-flex; background: var(--canvas); border-radius: var(--radius-full);">
+      <button type="button" aria-pressed="true" style="min-width: 56px; height: 44px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-full); background: var(--surface-card); box-shadow: var(--shadow-soft); font: var(--type-button); font-family: var(--font-sans); color: var(--text-body);">EN</button>
+      <button type="button" aria-pressed="false" style="min-width: 56px; height: 44px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-full); background: transparent; font: var(--type-button); font-family: var(--font-sans); color: var(--text-muted);">中文</button>
+    </div>
+    <x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="circle-user" label="Account: sign out" tone="on-light" size="{{n44}}"></x-import>
+  </header>
+
+  <div style="flex: none; background: var(--surface-card); border-bottom: 1px solid var(--border-hairline);">
+    <div style="display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-md) var(--space-xs) var(--space-xs);">
+      <x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="chevron-left" label="Back to swimmers" tone="on-light" size="{{n44}}"></x-import>
+      <h1 style="flex: 1; margin: 0; font: var(--type-heading-1); letter-spacing: var(--tracking-heading-1); color: var(--text-heading);">Jayden</h1>
+      <button type="button" aria-pressed="false" aria-label="Notify me about new times for Jayden" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-full); background: var(--fill-translucent); color: var(--text-muted); cursor: pointer;"><x-import component-from-global-scope="DreamBigDesignSystem_59eada.Icon" name="bell" size="{{n20}}"></x-import></button>
+      <a href="SwimmerSettings.dc.html" aria-label="Swimmer settings" style="display: inline-flex;"><x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="settings" label="Swimmer settings" tone="on-light" size="{{n44}}"></x-import></a>
+    </div>
+    <nav aria-label="Swimmer sections" style="display: flex; padding: 0 var(--space-xs);">
+      <a href="SwimmerUpcomingEditor.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; font: var(--type-button); font-family: var(--font-sans); color: var(--text-muted); border-bottom: 2px solid transparent; text-decoration: none;">Upcoming</a>
+      <a href="SwimmerResultsEditor.dc.html" aria-current="page" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; font: var(--type-button); font-family: var(--font-sans); color: var(--text-heading); border-bottom: 2px solid var(--color-primary); text-decoration: none;">Results</a>
+      <a href="SwimmerPBs.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; font: var(--type-button); font-family: var(--font-sans); color: var(--text-muted); border-bottom: 2px solid transparent; text-decoration: none;">Personal bests</a>
+    </nav>
+  </div>
+
+  <main style="flex: 1; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-md);">
+    <div role="group" aria-label="Group results" style="display: flex; background: var(--hairline-grey); border-radius: var(--radius-full); padding: var(--space-xxs);">
+      <a href="SwimmerResultsEditor.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: var(--radius-full); font: var(--type-button); font-family: var(--font-sans); color: var(--text-muted); text-decoration: none;">By meet</a>
+      <button type="button" aria-pressed="true" style="flex: 1; height: 44px; border: 0; border-radius: var(--radius-full); background: var(--surface-card); box-shadow: var(--shadow-soft); font: var(--type-button); font-family: var(--font-sans); color: var(--text-body);">By event</button>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+      <x-import component-from-global-scope="DreamBigDesignSystem_59eada.Button" variant="secondary" size="md" trailing-icon="chevron-down">Course: SCY</x-import>
+      <x-import component-from-global-scope="DreamBigDesignSystem_59eada.Button" variant="secondary" size="md" trailing-icon="chevron-down">Stroke: All</x-import>
+      <x-import component-from-global-scope="DreamBigDesignSystem_59eada.Button" variant="secondary" size="md" trailing-icon="chevron-down">Season: 2026–27</x-import>
+    </div>
+
+    <section style="background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); overflow: hidden;">
+      <div style="display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-md); border-bottom: 1px solid var(--border-hairline);">
+        <h2 style="flex: 1; margin: 0; font: var(--type-heading-3); letter-spacing: var(--tracking-heading-3);">50 Freestyle</h2>
+        <div style="display: flex; flex-direction: column; align-items: flex-end;">
+          <span style="font: var(--type-eyebrow); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--text-muted);">Personal best</span>
+          <span style="font: var(--type-title); font-feature-settings: var(--font-features-tabular); color: var(--text-heading);">29.48</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: var(--space-md); padding: var(--space-md);">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-xs);">
+          <span style="font: var(--type-body-sm); color: var(--text-secondary);">Nov 14 · Shark Invitational</span>
+          <span style="display: inline-flex; align-items: center; gap: var(--space-xxs); font: var(--type-caption); font-weight: var(--weight-semibold); font-feature-settings: var(--font-features-tabular);">
+            <x-import component-from-global-scope="DreamBigDesignSystem_59eada.Icon" name="arrow-down" size="{{n16}}" color="var(--accent-green)"></x-import>
+            <span>−0.64</span><span style="font-weight: var(--weight-regular); color: var(--text-muted);">faster</span>
+          </span>
+          <span style="display: inline-flex; align-self: flex-start; border: 1px solid var(--border-hairline); border-radius: var(--radius-full);"><x-import component-from-global-scope="DreamBigDesignSystem_59eada.BadgePill" tone="primary" dot="var(--accent-green)">Personal best</x-import></span>
+        </div>
+        <span style="font: var(--type-heading-2); letter-spacing: var(--tracking-heading-2); font-feature-settings: var(--font-features-tabular); color: var(--text-heading);">29.48</span>
+      </div>
+    </section>
+
+    <section style="background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-card); overflow: hidden;">
+      <div style="display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-md); border-bottom: 1px solid var(--border-hairline);">
+        <h2 style="flex: 1; margin: 0; font: var(--type-heading-3); letter-spacing: var(--tracking-heading-3);">100 Breaststroke</h2>
+        <div style="display: flex; flex-direction: column; align-items: flex-end;">
+          <span style="font: var(--type-eyebrow); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--text-muted);">Personal best</span>
+          <span style="font: var(--type-title); font-feature-settings: var(--font-features-tabular); color: var(--text-heading);">1:32.80</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: var(--space-md); padding: var(--space-md);">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-xs);">
+          <span style="font: var(--type-body-sm); color: var(--text-secondary);">Nov 14 · Shark Invitational</span>
+          <span style="display: inline-flex; align-items: center; gap: var(--space-xxs); font: var(--type-caption); font-weight: var(--weight-semibold); font-feature-settings: var(--font-features-tabular);">
+            <x-import component-from-global-scope="DreamBigDesignSystem_59eada.Icon" name="arrow-up" size="{{n16}}" color="var(--accent-orange)"></x-import>
+            <span>+0.30</span><span style="font-weight: var(--weight-regular); color: var(--text-muted);">slower</span>
+          </span>
+        </div>
+        <span style="font: var(--type-heading-2); letter-spacing: var(--tracking-heading-2); font-feature-settings: var(--font-features-tabular); color: var(--text-heading);">1:33.10</span>
+      </div>
+    </section>
+  </main>
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,0.28);"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="dlg-title" style="position: absolute; left: var(--space-md); right: var(--space-md); top: 72px; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-modal);">
+    <div style="display: flex; align-items: center; gap: var(--space-xs); margin-right: calc(-1 * var(--space-sm));">
+      <h2 id="dlg-title" style="flex: 1; margin: 0; font: var(--type-heading-3); letter-spacing: var(--tracking-heading-3); color: var(--text-heading);">50 Freestyle</h2>
+      <span title="Short Course Yards" style="display: inline-flex; border: 1px solid var(--border-hairline); border-radius: var(--radius-full);"><x-import component-from-global-scope="DreamBigDesignSystem_59eada.BadgePill" tone="ink">SCY</x-import></span>
+      <x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="x" label="Close" tone="on-light" size="{{n44}}"></x-import>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: var(--space-xxs);">
+      <span style="font: var(--type-eyebrow); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--text-muted);">Personal best</span>
+      <span style="font: var(--type-heading-1); letter-spacing: var(--tracking-heading-1); font-feature-settings: var(--font-features-tabular); color: var(--text-heading);">29.48</span>
+      <span style="font: var(--type-caption); color: var(--text-muted);">Shark Invitational · Sat, Nov 14, 2026</span>
+    </div>
+
+    <div aria-label="Time chart" style="padding: var(--space-sm); border: 1px solid var(--border-hairline); border-radius: var(--radius-md);">
+      <svg viewBox="0 0 280 96" width="100%" height="96" aria-hidden="true">
+        <line x1="0" y1="88" x2="280" y2="88" stroke="var(--hairline-grey)" stroke-width="1"/>
+        <polyline points="12,14 96,40 180,50 268,80" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="12" cy="14" r="3.5" fill="var(--color-primary)"/>
+        <circle cx="96" cy="40" r="3.5" fill="var(--surface-card)" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="2 1.5"/>
+        <circle cx="180" cy="50" r="3.5" fill="var(--color-primary)"/>
+        <circle cx="268" cy="80" r="4.5" fill="var(--color-primary)"/>
+      </svg>
+    </div>
+
+    <div style="display: flex; flex-direction: column;">
+      <button type="button" aria-expanded="true" style="align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0; border: 0; background: transparent; font: var(--type-button); font-family: var(--font-sans); color: var(--text-body); cursor: pointer;">All results (4)<x-import component-from-global-scope="DreamBigDesignSystem_59eada.Icon" name="chevron-up" size="{{n16}}"></x-import></button>
+      <ol style="list-style: none; margin: 0; padding: 0;">
+          <li style="display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) 0;">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-xxs);">
+              <span style="font: var(--type-body-sm); font-weight: var(--weight-semibold); color: var(--text-heading);">Shark Invitational</span>
+              <span style="font: var(--type-caption); color: var(--text-muted);">Sat, Nov 14</span>
+              <span style="display: inline-flex; align-self: flex-start; border: 1px solid var(--border-hairline); border-radius: var(--radius-full);"><x-import component-from-global-scope="DreamBigDesignSystem_59eada.BadgePill" tone="primary" dot="var(--accent-green)">Personal best</x-import></span>
+            </span>
+            <span style="font: var(--type-title); letter-spacing: var(--tracking-title); font-feature-settings: var(--font-features-tabular); color: var(--text-heading);">29.48</span>
+            <span style="flex: none; display: inline-flex; justify-content: flex-end; gap: var(--space-xxs); width: 92px;">
+              <a href="SwimStandards.dc.html" style="display: inline-flex;"><x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="list-ordered" label="Standards for this swim: Shark Invitational" tone="on-light" size="{{n44}}"></x-import></a>
+              <x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="pencil" label="Edit result: Shark Invitational" tone="on-light" size="{{n44}}"></x-import>
+            </span>
+          </li>
+          <li style="display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) 0; border-top: 1px solid var(--border-hairline);">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-xxs);">
+              <span style="font: var(--type-body-sm); font-weight: var(--weight-semibold); color: var(--text-heading);">Fall Classic</span>
+              <span style="font: var(--type-caption); color: var(--text-muted);">Sat, Oct 24</span>
+              
+            </span>
+            <span style="font: var(--type-title); letter-spacing: var(--tracking-title); font-feature-settings: var(--font-features-tabular); color: var(--text-heading);">30.12</span>
+            <span style="flex: none; display: inline-flex; justify-content: flex-end; gap: var(--space-xxs); width: 92px;">
+              <a href="SwimStandards.dc.html" style="display: inline-flex;"><x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="list-ordered" label="Standards for this swim: Fall Classic" tone="on-light" size="{{n44}}"></x-import></a>
+              <x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="pencil" label="Edit result: Fall Classic" tone="on-light" size="{{n44}}"></x-import>
+            </span>
+          </li>
+          <li style="display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) 0; border-top: 1px solid var(--border-hairline);">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-xxs);">
+              <span style="font: var(--type-body-sm); font-weight: var(--weight-semibold); color: var(--text-heading);">Time Trials</span>
+              <span style="font: var(--type-caption); color: var(--text-muted);">Sat, Oct 3</span>
+              <span style="display: inline-flex; align-self: flex-start; border: 1px dashed var(--text-faint); border-radius: var(--radius-full);"><x-import component-from-global-scope="DreamBigDesignSystem_59eada.BadgePill" tone="ink">Unofficial</x-import></span>
+            </span>
+            <span style="font: var(--type-title); letter-spacing: var(--tracking-title); font-feature-settings: var(--font-features-tabular); color: var(--text-secondary);">30.40</span>
+            <span style="flex: none; display: inline-flex; justify-content: flex-end; gap: var(--space-xxs); width: 92px;">
+              <x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="pencil" label="Edit result: Time Trials" tone="on-light" size="{{n44}}"></x-import>
+            </span>
+          </li>
+          <li style="display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) 0; border-top: 1px solid var(--border-hairline);">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-xxs);">
+              <span style="font: var(--type-body-sm); font-weight: var(--weight-semibold); color: var(--text-heading);">Season Opener</span>
+              <span style="font: var(--type-caption); color: var(--text-muted);">Sat, Sep 19</span>
+              
+            </span>
+            <span style="font: var(--type-title); letter-spacing: var(--tracking-title); font-feature-settings: var(--font-features-tabular); color: var(--text-heading);">31.05</span>
+            <span style="flex: none; display: inline-flex; justify-content: flex-end; gap: var(--space-xxs); width: 92px;">
+              <a href="SwimStandards.dc.html" style="display: inline-flex;"><x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="list-ordered" label="Standards for this swim: Season Opener" tone="on-light" size="{{n44}}"></x-import></a>
+              <x-import component-from-global-scope="DreamBigDesignSystem_59eada.IconButton" icon="pencil" label="Edit result: Season Opener" tone="on-light" size="{{n44}}"></x-import>
+            </span>
+          </li>
+      </ol>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true, n16: 16, n20: 20, n24: 24, n44: 44 }; }
+}
+</script>
+</body>
+</html>

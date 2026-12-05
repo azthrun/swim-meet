@@ -23,5 +23,6 @@ https://claude.ai/code/artifact/0f1dbfa2-91a3-4ebc-b91b-058b0d91fa6f
 | SignIn | 7 Sign in (default / error) |
 | SwimmerDesktop, MeetDesktop | Desktop layouts |
 | [Follow.md](Follow.md) | Follow a swimmer: bell, sheets, toasts, system notification (added 2026-11-15) |
+| StandardsEntryResults, StandardsEntryByEvent, StandardsEntryMeet, SwimStandards, SwimStandardsZh, SwimStandardsStates, SwimStandardsDesktop, StandardsComponents · [Standards.md](Standards.md) | Result standards page (#30): entry button, page EN / 中文, states, desktop (added 2026-12-04) |
 
 `../dreambig/` holds the DreamBig design system's README, token stylesheets and the source of the components used here.

@@ -1,54 +1,367 @@
 {
   "v": 3,
-  "createdOnFiles": {"v": 1, "at": "2026-10-10T16:58:00Z"},
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-10T16:58:00Z"
+  },
   "title": "Swim Meet",
-  "launch": {"view": "canvas"},
+  "launch": {
+    "view": "canvas"
+  },
   "pages": [],
   "boards": {
-    "Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "1 · Home · public"},
-    "HomeEditor.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "1 · Home · editor"},
-    "SwimmerUpcoming.dc.html": {"x": 940, "y": 0, "w": 390, "h": 1100, "title": "2a · Swimmer · Upcoming · public"},
-    "SwimmerUpcomingEditor.dc.html": {"x": 1410, "y": 0, "w": 390, "h": 1100, "title": "2a · Swimmer · Upcoming · editor"},
-    "SwimmerResults.dc.html": {"x": 1880, "y": 0, "w": 390, "h": 1150, "title": "2b · Swimmer · Results by meet · public"},
-    "SwimmerResultsEditor.dc.html": {"x": 2350, "y": 0, "w": 390, "h": 1150, "title": "2b · Swimmer · Results by meet · editor"},
-    "SwimmerResultsByEvent.dc.html": {"x": 2820, "y": 0, "w": 390, "h": 1150, "title": "2b · Swimmer · Results by event · public"},
-    "SwimmerPBs.dc.html": {"x": 3290, "y": 0, "w": 390, "h": 1150, "title": "2c · Swimmer · Personal bests · public"},
-    "SwimmerSettings.dc.html": {"x": 3760, "y": 0, "w": 390, "h": 1500, "title": "2 · Swimmer settings · owner"},
-
-    "Meet.dc.html": {"x": 0, "y": 1900, "w": 390, "h": 1200, "title": "3 · Meet · public · Sat evening"},
-    "MeetEditor.dc.html": {"x": 470, "y": 1900, "w": 390, "h": 1350, "title": "3 · Meet · editor · after the meet"},
-    "MeetEditorZh.dc.html": {"x": 940, "y": 1900, "w": 390, "h": 1350, "title": "3 · Meet · editor · 中文"},
-    "TimeEntry.dc.html": {"x": 1410, "y": 1900, "w": 390, "h": 844, "title": "4 · Time entry sheet · live time"},
-    "TimeEntryZh.dc.html": {"x": 1880, "y": 1900, "w": 390, "h": 844, "title": "4 · Time entry sheet · 中文 · official time"},
-
-    "MeetStates.dc.html": {"x": 0, "y": 3700, "w": 1680, "h": 844, "title": "3 · Meet states: loading · empty · failed to load · failed to save"},
-    "TimeEntryStates.dc.html": {"x": 1760, "y": 3700, "w": 2110, "h": 844, "title": "4 · Time entry states: empty · loading · No Show · saving · failed to save"},
-
-    "AddEntries.dc.html": {"x": 0, "y": 4944, "w": 1250, "h": 1100, "title": "5 · Add entries · steps 1–3"},
-    "MeetForm.dc.html": {"x": 1330, "y": 4944, "w": 820, "h": 1000, "title": "6 · Meet form · edit (course locked) · new"},
-    "SignIn.dc.html": {"x": 2230, "y": 4944, "w": 820, "h": 844, "title": "7 · Sign in · default · error"},
-
-    "SwimmerDesktop.dc.html": {"x": 0, "y": 6444, "w": 1280, "h": 1000, "title": "Desktop · Swimmer · Results", "expand": "fill"},
-    "MeetDesktop.dc.html": {"x": 1360, "y": 6444, "w": 1280, "h": 1050, "title": "Desktop · Meet · editor with time entry panel", "expand": "fill"},
-
-    "Components.dc.html": {"x": 0, "y": 7894, "w": 1600, "h": 1700, "title": "Composed components and the one proposed token"}
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Home · public"
+    },
+    "HomeEditor.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Home · editor"
+    },
+    "SwimmerUpcoming.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 1100,
+      "title": "2a · Swimmer · Upcoming · public"
+    },
+    "SwimmerUpcomingEditor.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 1100,
+      "title": "2a · Swimmer · Upcoming · editor"
+    },
+    "SwimmerResults.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 1150,
+      "title": "2b · Swimmer · Results by meet · public"
+    },
+    "SwimmerResultsEditor.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 1150,
+      "title": "2b · Swimmer · Results by meet · editor"
+    },
+    "SwimmerResultsByEvent.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 1150,
+      "title": "2b · Swimmer · Results by event · public"
+    },
+    "SwimmerPBs.dc.html": {
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 1150,
+      "title": "2c · Swimmer · Personal bests · public"
+    },
+    "SwimmerSettings.dc.html": {
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 1500,
+      "title": "2 · Swimmer settings · owner"
+    },
+    "Meet.dc.html": {
+      "x": 0,
+      "y": 1900,
+      "w": 390,
+      "h": 1200,
+      "title": "3 · Meet · public · Sat evening"
+    },
+    "MeetEditor.dc.html": {
+      "x": 470,
+      "y": 1900,
+      "w": 390,
+      "h": 1350,
+      "title": "3 · Meet · editor · after the meet"
+    },
+    "MeetEditorZh.dc.html": {
+      "x": 940,
+      "y": 1900,
+      "w": 390,
+      "h": 1350,
+      "title": "3 · Meet · editor · 中文"
+    },
+    "TimeEntry.dc.html": {
+      "x": 1410,
+      "y": 1900,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Time entry sheet · live time"
+    },
+    "TimeEntryZh.dc.html": {
+      "x": 1880,
+      "y": 1900,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Time entry sheet · 中文 · official time"
+    },
+    "MeetStates.dc.html": {
+      "x": 0,
+      "y": 3700,
+      "w": 1680,
+      "h": 844,
+      "title": "3 · Meet states: loading · empty · failed to load · failed to save"
+    },
+    "TimeEntryStates.dc.html": {
+      "x": 1760,
+      "y": 3700,
+      "w": 2110,
+      "h": 844,
+      "title": "4 · Time entry states: empty · loading · No Show · saving · failed to save"
+    },
+    "AddEntries.dc.html": {
+      "x": 0,
+      "y": 4944,
+      "w": 1250,
+      "h": 1100,
+      "title": "5 · Add entries · steps 1–3"
+    },
+    "MeetForm.dc.html": {
+      "x": 1330,
+      "y": 4944,
+      "w": 820,
+      "h": 1000,
+      "title": "6 · Meet form · edit (course locked) · new"
+    },
+    "SignIn.dc.html": {
+      "x": 2230,
+      "y": 4944,
+      "w": 820,
+      "h": 844,
+      "title": "7 · Sign in · default · error"
+    },
+    "SwimmerDesktop.dc.html": {
+      "x": 0,
+      "y": 6444,
+      "w": 1280,
+      "h": 1000,
+      "title": "Desktop · Swimmer · Results",
+      "expand": "fill"
+    },
+    "MeetDesktop.dc.html": {
+      "x": 1360,
+      "y": 6444,
+      "w": 1280,
+      "h": 1050,
+      "title": "Desktop · Meet · editor with time entry panel",
+      "expand": "fill"
+    },
+    "SwimmerDesktopFollow.dc.html": {
+      "x": 2720,
+      "y": 6444,
+      "w": 1280,
+      "h": 1000,
+      "title": "Desktop · Swimmer · following, bell tooltip",
+      "expand": "fill"
+    },
+    "Components.dc.html": {
+      "x": 0,
+      "y": 7894,
+      "w": 1600,
+      "h": 2150,
+      "title": "Composed components and the one proposed token"
+    },
+    "SwimmerFollow.dc.html": {
+      "x": 0,
+      "y": 10444,
+      "w": 3400,
+      "h": 880,
+      "title": "Follow · bell states, sheets and toasts · EN"
+    },
+    "FollowIosHint.dc.html": {
+      "x": 3480,
+      "y": 10444,
+      "w": 820,
+      "h": 880,
+      "title": "Follow · iPhone: add to Home Screen first · EN + 中文"
+    },
+    "SwimmerFollowZh.dc.html": {
+      "x": 0,
+      "y": 11444,
+      "w": 3400,
+      "h": 880,
+      "title": "Follow · bell states, sheets and toasts · 中文"
+    },
+    "FollowNotification.dc.html": {
+      "x": 3480,
+      "y": 11444,
+      "w": 1280,
+      "h": 1250,
+      "title": "Follow · the system notification (reference) and icons"
+    },
+    "StandardsEntryResults.dc.html": {
+      "x": 0,
+      "y": 13294,
+      "w": 390,
+      "h": 1150,
+      "title": "Standards #30 · entry · Results by meet · editor"
+    },
+    "StandardsEntryByEvent.dc.html": {
+      "x": 470,
+      "y": 13294,
+      "w": 390,
+      "h": 1150,
+      "title": "Standards #30 · entry · event details modal · editor"
+    },
+    "StandardsEntryMeet.dc.html": {
+      "x": 940,
+      "y": 13294,
+      "w": 390,
+      "h": 1350,
+      "title": "Standards #30 · entry · Meet · editor"
+    },
+    "SwimStandards.dc.html": {
+      "x": 1410,
+      "y": 13294,
+      "w": 390,
+      "h": 1350,
+      "title": "Standards #30 · page · EN"
+    },
+    "SwimStandardsZh.dc.html": {
+      "x": 1880,
+      "y": 13294,
+      "w": 390,
+      "h": 1350,
+      "title": "Standards #30 · page · 中文"
+    },
+    "SwimStandardsDesktop.dc.html": {
+      "x": 2350,
+      "y": 13294,
+      "w": 1280,
+      "h": 1150,
+      "title": "Standards #30 · desktop",
+      "expand": "fill"
+    },
+    "SwimStandardsStates.dc.html": {
+      "x": 0,
+      "y": 14764,
+      "w": 1680,
+      "h": 1000,
+      "title": "Standards #30 · loading, motivational only, missing details, failed to load"
+    },
+    "StandardsComponents.dc.html": {
+      "x": 1760,
+      "y": 14764,
+      "w": 1280,
+      "h": 1300,
+      "title": "Standards #30 · composed components"
+    }
   },
   "order": [
-    "Main.dc.html", "HomeEditor.dc.html", "SwimmerUpcoming.dc.html", "SwimmerUpcomingEditor.dc.html",
-    "SwimmerResults.dc.html", "SwimmerResultsEditor.dc.html", "SwimmerResultsByEvent.dc.html", "SwimmerPBs.dc.html",
-    "SwimmerSettings.dc.html", "Meet.dc.html", "MeetEditor.dc.html", "MeetEditorZh.dc.html", "TimeEntry.dc.html",
-    "TimeEntryZh.dc.html", "MeetStates.dc.html", "TimeEntryStates.dc.html", "AddEntries.dc.html", "MeetForm.dc.html",
-    "SignIn.dc.html", "SwimmerDesktop.dc.html", "MeetDesktop.dc.html", "Components.dc.html"
+    "Main.dc.html",
+    "HomeEditor.dc.html",
+    "SwimmerUpcoming.dc.html",
+    "SwimmerUpcomingEditor.dc.html",
+    "SwimmerResults.dc.html",
+    "SwimmerResultsEditor.dc.html",
+    "SwimmerResultsByEvent.dc.html",
+    "SwimmerPBs.dc.html",
+    "SwimmerSettings.dc.html",
+    "Meet.dc.html",
+    "MeetEditor.dc.html",
+    "MeetEditorZh.dc.html",
+    "TimeEntry.dc.html",
+    "TimeEntryZh.dc.html",
+    "MeetStates.dc.html",
+    "TimeEntryStates.dc.html",
+    "AddEntries.dc.html",
+    "MeetForm.dc.html",
+    "SignIn.dc.html",
+    "SwimmerDesktop.dc.html",
+    "MeetDesktop.dc.html",
+    "SwimmerDesktopFollow.dc.html",
+    "Components.dc.html",
+    "SwimmerFollow.dc.html",
+    "FollowIosHint.dc.html",
+    "SwimmerFollowZh.dc.html",
+    "FollowNotification.dc.html",
+    "StandardsEntryResults.dc.html",
+    "StandardsEntryByEvent.dc.html",
+    "StandardsEntryMeet.dc.html",
+    "SwimStandards.dc.html",
+    "SwimStandardsZh.dc.html",
+    "SwimStandardsDesktop.dc.html",
+    "SwimStandardsStates.dc.html",
+    "StandardsComponents.dc.html"
   ],
   "notes": {
-    "rowHome": {"x": 0, "y": -300, "text": "Home and Swimmer · phone 390", "kind": "title1", "maxW": 4150},
-    "rowMeet": {"x": 0, "y": 1600, "text": "Meet day · EN and 中文", "kind": "title1", "maxW": 2270},
-    "rowStates": {"x": 0, "y": 3400, "text": "States · Meet and Time entry", "kind": "title1", "maxW": 3870},
-    "rowFlows": {"x": 0, "y": 4644, "text": "Editor flows and sign in", "kind": "title1", "maxW": 3050},
-    "rowDesktop": {"x": 0, "y": 6144, "text": "Desktop adaptation", "kind": "title1", "maxW": 2640},
-    "rowComponents": {"x": 0, "y": 7594, "text": "Built from DreamBig tokens", "kind": "title1", "maxW": 1600}
+    "rowHome": {
+      "x": 0,
+      "y": -300,
+      "text": "Home and Swimmer · phone 390",
+      "kind": "title1",
+      "maxW": 4150
+    },
+    "rowMeet": {
+      "x": 0,
+      "y": 1600,
+      "text": "Meet day · EN and 中文",
+      "kind": "title1",
+      "maxW": 2270
+    },
+    "rowStates": {
+      "x": 0,
+      "y": 3400,
+      "text": "States · Meet and Time entry",
+      "kind": "title1",
+      "maxW": 3870
+    },
+    "rowFlows": {
+      "x": 0,
+      "y": 4644,
+      "text": "Editor flows and sign in",
+      "kind": "title1",
+      "maxW": 3050
+    },
+    "rowDesktop": {
+      "x": 0,
+      "y": 6144,
+      "text": "Desktop adaptation",
+      "kind": "title1",
+      "maxW": 4000
+    },
+    "rowComponents": {
+      "x": 0,
+      "y": 7594,
+      "text": "Built from DreamBig tokens",
+      "kind": "title1",
+      "maxW": 1600
+    },
+    "rowFollow": {
+      "x": 0,
+      "y": 10144,
+      "text": "Record notifications · follow a swimmer",
+      "kind": "title1",
+      "maxW": 4760
+    },
+    "rowStandards": {
+      "x": 0,
+      "y": 12994,
+      "text": "Result standards #30 · editor only",
+      "kind": "title1",
+      "maxW": 3630
+    }
   },
   "designSystems": [
-    {"title": "DreamBig Design System", "namespace": "dreambigdesignsystem_59eada", "artifact": "https://claude.ai/code/artifact/a67f44e3-aac8-4aa5-b1ea-4369a59e87f9", "version": "1791650667-76f8", "copiedAt": "2026-10-10T16:58:00Z"}
+    {
+      "title": "DreamBig Design System",
+      "namespace": "dreambigdesignsystem_59eada",
+      "artifact": "https://claude.ai/code/artifact/a67f44e3-aac8-4aa5-b1ea-4369a59e87f9",
+      "version": "1791650667-76f8",
+      "copiedAt": "2026-10-10T16:58:00Z"
+    }
   ]
 }
