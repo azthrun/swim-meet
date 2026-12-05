@@ -16,6 +16,8 @@ declare
   v_dq uuid;
   v_live uuid;
   v_slow uuid;
+  v_late_meet uuid;
+  v_late_entry uuid;
   v_level text;
   v_gap int;
   v_event int := (select id from public.events where course_code = 'SCY' and stroke_code = 'FREE' and distance = 50);
@@ -221,6 +223,79 @@ begin
   select count(*) into n from public.standard_gaps(v_swimmer); if n <> 0 then raise exception 'FAIL gap without date of birth'; end if;
   update public.swimmer_private set date_of_birth = '2015-01-01', gender_code = null where swimmer_id = v_swimmer;
   select count(*) into n from public.standard_levels(v_swimmer); if n <> 0 then raise exception 'FAIL level without gender'; end if;
+
+  -- ---------------------------------------------------------------------------
+  -- Result standards
+  -- ---------------------------------------------------------------------------
+  -- Back to the boy born 2015-01-01 with a 30.12 in the SCY 50 Freestyle at a meet that starts
+  -- 2026-01-10. Motivational: 11 on the meet's first day, so the six 11-12 levels. Championships
+  -- that start after the swim, in its course: Gulf SC AG 2026 (Qualifying 27.89) and TAGS SC 2027
+  -- (Qualifying, Bonus), both 11-12. TAGS LC 2027 is long course: none for this event.
+  update public.swimmer_private set gender_code = 'M' where swimmer_id = v_swimmer;
+  update public.results set official_time_cs = 3012 where entry_id = v_entry;
+  select count(*) into n from public.result_standards(v_entry); if n <> 9 then raise exception 'FAIL result standards count, got %', n; end if;
+  select count(*) into n from public.result_standards(v_entry)
+  where championship_code is null and level_code is not null and kind_code is null
+    and age_group_code = '11_12' and gender_code = 'M' and age_on = '2026-01-10' and result_time_cs = 3012;
+  if n <> 6 then raise exception 'FAIL motivational result standards, got %', n; end if;
+  select count(*) into n from public.result_standards(v_entry)
+  where championship_code = 'GULF_SC_AG_2026' and kind_code = 'QUALIFYING' and level_code is null
+    and age_group_code = '11_12' and age_on = '2026-12-04' and time_cs = 2789 and result_time_cs = 3012;
+  if n <> 1 then raise exception 'FAIL Gulf result standard, got %', n; end if;
+  select count(*) into n from public.result_standards(v_entry)
+  where championship_code = 'TAGS_SC_2027' and age_group_code = '11_12' and age_on = '2027-03-04';
+  if n <> 2 then raise exception 'FAIL TAGS result standards, got %', n; end if;
+  -- each set takes its own age: born 2014-03-01 he is 11 on the meet's first day, 12 on the
+  -- Gulf meet's and 13 on TAGS'
+  update public.swimmer_private set date_of_birth = '2014-03-01' where swimmer_id = v_swimmer;
+  select count(*) into n from public.result_standards(v_entry) where championship_code is null and age_group_code = '11_12'; if n <> 6 then raise exception 'FAIL motivational age on the meet''s first day'; end if;
+  select count(*) into n from public.result_standards(v_entry) where championship_code = 'GULF_SC_AG_2026' and age_group_code = '11_12'; if n <> 1 then raise exception 'FAIL Gulf age on its first day'; end if;
+  select count(*) into n from public.result_standards(v_entry) where championship_code = 'TAGS_SC_2027' and age_group_code = '13_14'; if n <> 2 then raise exception 'FAIL TAGS age on its first day'; end if;
+  update public.swimmer_private set date_of_birth = '2015-01-01' where swimmer_id = v_swimmer;
+  -- a championship that starts on the day of the swim is left out
+  insert into public.meets (name, course_code, start_date, end_date) values ('RLS Check Late Meet', 'SCY', '2026-12-04', '2026-12-06') returning id into v_late_meet;
+  insert into public.entries (swimmer_id, meet_id, course_code, event_id, swim_date) values (v_swimmer, v_late_meet, 'SCY', v_event, '2026-12-04') returning id into v_late_entry;
+  insert into public.results (entry_id, official_time_cs) values (v_late_entry, 3012);
+  select count(*) into n from public.result_standards(v_late_entry) where championship_code = 'GULF_SC_AG_2026'; if n <> 0 then raise exception 'FAIL championship on the day of the swim'; end if;
+  select count(*) into n from public.result_standards(v_late_entry) where championship_code = 'TAGS_SC_2027'; if n <> 2 then raise exception 'FAIL later championship left out'; end if;
+  -- no rows for a relay, a disqualified swim, a live-only time, or a swimmer with no private row
+  select count(*) into n from public.result_standards(v_relay); if n <> 0 then raise exception 'FAIL relay result standards'; end if;
+  select count(*) into n from public.result_standards(v_dq); if n <> 0 then raise exception 'FAIL DQ result standards'; end if;
+  select count(*) into n from public.result_standards(v_live); if n <> 0 then raise exception 'FAIL live-only result standards'; end if;
+  select count(*) into n from public.result_standards(v_bare_entry); if n <> 0 then raise exception 'FAIL result standards without a private row'; end if;
+  begin select count(*) into n from private.result_standards(v_entry); raise exception 'FAIL editor calls private.result_standards';
+  exception when insufficient_privilege then null; end;
+
+  -- signed out: not callable
+  reset role;
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  set local role anon;
+  begin select count(*) into n from public.result_standards(v_entry); raise exception 'FAIL anon reads result standards';
+  exception when insufficient_privilege then null; end;
+  begin select count(*) into n from private.result_standards(v_entry); raise exception 'FAIL anon reads private.result_standards';
+  exception when insufficient_privilege then null; end;
+
+  -- a signed-in account that cannot edit the swimmer: no rows
+  reset role;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_other, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  select count(*) into n from public.result_standards(v_entry); if n <> 0 then raise exception 'FAIL non-editor reads result standards'; end if;
+
+  -- shared again, the same account gets them
+  reset role;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_admin, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  perform public.share_swimmer(v_swimmer, 'rls-check@example.test');
+  reset role;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_other, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  select count(*) into n from public.result_standards(v_entry); if n <> 9 then raise exception 'FAIL shared editor result standards, got %', n; end if;
+  -- no rows without a date of birth
+  reset role;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_admin, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  update public.swimmer_private set date_of_birth = null where swimmer_id = v_swimmer;
+  select count(*) into n from public.result_standards(v_entry); if n <> 0 then raise exception 'FAIL result standards without date of birth'; end if;
 
   reset role;
   raise notice 'RLS check passed';
