@@ -804,6 +804,19 @@ export type Database = {
           slug: string
         }[]
       }
+      result_standards: {
+        Args: { p_entry_id: string }
+        Returns: {
+          age_group_code: string
+          age_on: string
+          championship_code: string
+          gender_code: string
+          kind_code: string
+          level_code: string
+          result_time_cs: number
+          time_cs: number
+        }[]
+      }
       share_swimmer: {
         Args: { p_email: string; p_swimmer_id: string }
         Returns: boolean
