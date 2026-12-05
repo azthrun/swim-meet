@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, type QueryKey } from '@tanstack/react-query'
 import type { AccessFacts } from '../lib/permissions'
 import type { SwimmerEditors } from '../lib/sharing'
 import type { ResultStandardRow } from '../lib/resultStandards'
@@ -92,6 +92,10 @@ async function fetchLookups(): Promise<Lookups> {
     level: new Map(levels.map((r) => [r.code, r])),
   }
 }
+
+/** Queries written by migrations only: a save never changes them, so it never refetches them. */
+const MIGRATION_ONLY = new Set<unknown>(['lookups', 'standards-lookups'])
+export const isMigrationOnly = (queryKey: QueryKey) => MIGRATION_ONLY.has(queryKey[0])
 
 /** Fixed vocabulary and the event catalog. Written by migrations only, so cached for the visit. */
 export function useLookups() {

@@ -5,7 +5,7 @@ import { useAuth } from '../auth/AuthContext'
 import { EditorGate } from '../components/EditorGate'
 import { CONTAINER } from '../components/Layout'
 import { CourseBadge, LoadFailed, useEventLabel } from '../components/swim'
-import { Bar, buttonClass, EmptyState, iconButtonClass, ListSkeleton } from '../components/ui'
+import { Bar, buttonClass, EmptyState, iconButtonClass } from '../components/ui'
 import {
   useEntry,
   useLookups,
@@ -213,10 +213,16 @@ export function ResultStandards() {
   const entry = useEntry(entryId)
   const swimmer = swimmers.data?.find((s) => s.id === entry.data?.swimmer_id)
 
-  // Back to exactly where the link was tapped; opened from a link, to the swimmer's results.
-  const back = () => {
-    if (location.key !== 'default') navigate(-1)
-    else navigate(swimmer ? `/swimmers/${swimmer.slug}/results` : '/', { replace: true })
+  // Back to exactly where the link was tapped; opened from a link, to the swimmer's results,
+  // waiting for the entry and swimmers if they are still loading. Home only if the swimmer is not found.
+  const back = async () => {
+    if (location.key !== 'default') return navigate(-1)
+    const [swimmerId, list] = await Promise.all([
+      entry.data !== undefined ? entry.data?.swimmer_id : entry.refetch().then((r) => r.data?.swimmer_id),
+      swimmers.data ?? swimmers.refetch().then((r) => r.data),
+    ])
+    const found = list?.find((s) => s.id === swimmerId)
+    navigate(found ? `/swimmers/${found.slug}/results` : '/', { replace: true })
   }
 
   let summary: ReactNode = (
@@ -226,7 +232,7 @@ export function ResultStandards() {
       <Bar className="h-4 w-3/5 bg-canvas" />
     </div>
   )
-  let body: ReactNode = <ListSkeleton message={m.loading} />
+  let body: ReactNode = <CardsSkeleton />
   if (entry.isError || lookups.isError) {
     summary = null
     body = (

@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ResultWrite } from '../lib/results'
 import { shareOutcome, type ShareOutcome } from '../lib/sharing'
 import type { TablesInsert } from './database.types'
+import { isMigrationOnly } from './queries'
 import { supabase } from './supabase'
 
 // Without a limit, a write on a dead connection looks like "saving" for as long as the
@@ -196,10 +197,10 @@ export function useSave<Variables, Data = void>(
     mutationFn: write,
     // "Saved" waits for the refetch, so the screen the editor lands on already shows the change.
     // The wait is capped: on bad signal the write is done even if the refresh is not.
-    // The lookups are written by migrations only and never change under a write.
+    // The lookups are written by migrations only and never change under a write (isMigrationOnly).
     onSuccess: async (data, variables) => {
       await Promise.race([
-        queryClient.invalidateQueries({ predicate: (query) => query.queryKey[0] !== 'lookups' }),
+        queryClient.invalidateQueries({ predicate: (query) => !isMigrationOnly(query.queryKey) }),
         new Promise<void>((resolve) => setTimeout(resolve, REFRESH_WAIT_MS)),
       ])
       onSaved?.(variables, data)

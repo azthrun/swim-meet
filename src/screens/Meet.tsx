@@ -102,6 +102,16 @@ function EntryCard({
 
   return (
     <article className="relative flex flex-col gap-sm rounded-card border border-hairline bg-card p-md">
+      {/* The whole card is the target, laid over it so the card keeps its own markup. First in the
+          DOM so it is reached before the standards link; it still paints over the unpositioned content. */}
+      {onOpen ? (
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={fill(m.enterTimeNamed, { event: eventLabel(entry.event_id) })}
+          className="absolute inset-0 rounded-card border-0 bg-transparent active:bg-[rgba(0,0,0,0.04)]"
+        />
+      ) : null}
       <div className="flex items-start gap-sm">
         {relay ? <RelayTile /> : null}
         <div className="flex min-w-0 flex-1 flex-col gap-xxs">
@@ -159,15 +169,6 @@ function EntryCard({
           ) : null}
         </div>
       )}
-      {/* The whole card is the target, laid over it so the card keeps its own markup. */}
-      {onOpen ? (
-        <button
-          type="button"
-          onClick={onOpen}
-          aria-label={fill(m.enterTimeNamed, { event: eventLabel(entry.event_id) })}
-          className="absolute inset-0 rounded-card border-0 bg-transparent active:bg-[rgba(0,0,0,0.04)]"
-        />
-      ) : null}
     </article>
   )
 }
