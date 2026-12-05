@@ -370,6 +370,7 @@ export const en = {
   standardUnder: '{delta} under',
   standardToGo: '{delta} to go',
   standardsNeedProfile: 'Add a birth date and gender in swimmer settings to see standards',
+  standardsNeedProfileOwner: 'Ask the swimmer’s owner to add a birth date and gender in swimmer settings to see standards',
   settings: 'Settings',
   noStandardsTitle: 'No standards for this swim',
   noStandardsBody: 'Standards apply to official, individual swims in events and age groups that have them.',

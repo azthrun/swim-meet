@@ -356,6 +356,7 @@ export const zh: Messages = {
   standardUnder: '快 {delta}',
   standardToGo: '还差 {delta}',
   standardsNeedProfile: '在运动员设置中填写出生日期和性别后即可查看',
+  standardsNeedProfileOwner: '请运动员的所有者在运动员设置中填写出生日期和性别后即可查看',
   settings: '设置',
   noStandardsTitle: '本次成绩没有可对照的标准',
   noStandardsBody: '只有正式的个人项目成绩，且该项目和年龄组设有标准时，才会显示。',

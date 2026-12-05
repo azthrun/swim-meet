@@ -1,5 +1,5 @@
 import { ChevronLeft, CircleCheck, CircleDashed, ListOrdered, Settings, UserPen } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { EditorGate } from '../components/EditorGate'
@@ -21,7 +21,7 @@ import {
 import { useI18n } from '../i18n/I18nContext'
 import { formatDay, formatFullDate } from '../lib/dates'
 import { isRelay } from '../lib/entries'
-import { canEditEntries } from '../lib/permissions'
+import { canEditEntries, canManageSwimmer } from '../lib/permissions'
 import { hasStandards, resultStandardCards, type StandardsCard, type StandardStatus } from '../lib/resultStandards'
 import { formatTime } from '../lib/time'
 import { NotFoundState } from './NotFound'
@@ -130,7 +130,7 @@ function CardsSkeleton() {
 
 function Cards({ entry, lookups, swimmer }: { entry: Entry; lookups: Lookups; swimmer: Swimmer | undefined }) {
   const { m } = useI18n()
-  const { userId } = useAuth()
+  const { userId, access } = useAuth()
   const eligible = hasStandards(entry, isRelay(entry, lookups))
   const rows = useResultStandards(userId, entry.id, eligible)
   const names = useStandardsLookups(eligible)
@@ -161,6 +161,10 @@ function Cards({ entry, lookups, swimmer }: { entry: Entry; lookups: Lookups; sw
   }
   if (profile.data === undefined) return <CardsSkeleton />
   if (!profile.data?.date_of_birth || !profile.data.gender_code) {
+    // Only the owner or an admin may open swimmer settings; a shared editor is told to ask them.
+    if (!canManageSwimmer(access, entry.swimmer_id)) {
+      return <EmptyState icon={UserPen} title={m.standardsNeedProfileOwner} />
+    }
     return (
       <EmptyState
         icon={UserPen}
@@ -215,14 +219,31 @@ export function ResultStandards() {
 
   // Back to exactly where the link was tapped; opened from a link, to the swimmer's results,
   // waiting for the entry and swimmers if they are still loading. Home only if the swimmer is not found.
+  // The current location key, null once unmounted: a pending back only navigates if still here.
+  const currentKey = useRef<string | null>(location.key)
+  const backPending = useRef(false)
+  useEffect(() => {
+    currentKey.current = location.key
+    return () => {
+      currentKey.current = null
+    }
+  }, [location.key])
   const back = async () => {
     if (location.key !== 'default') return navigate(-1)
-    const [swimmerId, list] = await Promise.all([
-      entry.data !== undefined ? entry.data?.swimmer_id : entry.refetch().then((r) => r.data?.swimmer_id),
-      swimmers.data ?? swimmers.refetch().then((r) => r.data),
-    ])
-    const found = list?.find((s) => s.id === swimmerId)
-    navigate(found ? `/swimmers/${found.slug}/results` : '/', { replace: true })
+    if (backPending.current) return
+    backPending.current = true
+    const key = location.key
+    try {
+      const [swimmerId, list] = await Promise.all([
+        entry.data !== undefined ? entry.data?.swimmer_id : entry.refetch().then((r) => r.data?.swimmer_id),
+        swimmers.data ?? swimmers.refetch().then((r) => r.data),
+      ])
+      if (currentKey.current !== key) return
+      const found = list?.find((s) => s.id === swimmerId)
+      navigate(found ? `/swimmers/${found.slug}/results` : '/', { replace: true })
+    } finally {
+      backPending.current = false
+    }
   }
 
   let summary: ReactNode = (

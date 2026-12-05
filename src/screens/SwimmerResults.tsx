@@ -198,12 +198,14 @@ export function SwimmerResults() {
       </Link>
     ) : null
   // Before the pencil, so the pencil keeps the edge.
-  const rowActions = (entry: Entry, withStandards: boolean) => (
-    <span className="flex items-center gap-xxs">
-      {withStandards ? standardsLink(entry) : null}
-      {editButton(entry)}
-    </span>
-  )
+  // Nothing for a non-editor, so no empty flex item adds a gap under the outcome.
+  const rowActions = (entry: Entry, withStandards: boolean) =>
+    canEdit ? (
+      <span className="flex items-center gap-xxs">
+        {withStandards ? standardsLink(entry) : null}
+        {editButton(entry)}
+      </span>
+    ) : null
 
   const byMeet = () =>
     [...groupBy(shown, (entry) => entry.meet_id).values()]
