@@ -20,7 +20,9 @@ import { SwimmerUpcoming } from './screens/SwimmerUpcoming'
 const queryClient = new QueryClient({
   defaultOptions: {
     // Pool signal is unreliable: keep showing what loaded, and refresh it when the phone wakes.
-    queries: { staleTime: 30_000, retry: 1 },
+    // The data set is small, so keep it cached for a while: back must render from cache, not a
+    // skeleton, so scroll restoration finds the content it scrolls to.
+    queries: { staleTime: 30_000, gcTime: 30 * 60_000, retry: 1 },
     // Offline, a write must fail where the editor can see it, not wait unseen for signal.
     mutations: { networkMode: 'always' },
   },

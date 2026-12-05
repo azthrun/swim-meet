@@ -122,9 +122,9 @@ export function SwimmerResults() {
 
   // The modal shows only an event with a shown result. When its event goes (its last result cleared,
   // or a link to an event filtered out or unknown), close it properly rather than leave a dead history
-  // step behind. Not while the time entry sheet is over it: stepping back would close the sheet.
+  // step behind. Not while the time entry sheet is shown over it: stepping back would close the sheet.
   const detailsGone =
-    details.value !== null && sheet.entryId === null && !shown.some((entry) => entry.event_id === Number(details.value))
+    details.value !== null && sheetEntry === undefined && !shown.some((entry) => entry.event_id === Number(details.value))
   // Closing lands a render later; this keeps the renders in between from stepping back twice.
   const closedFrom = useRef<string | null>(null)
   const search = params.toString()

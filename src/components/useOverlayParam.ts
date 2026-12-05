@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
 /**
@@ -11,6 +12,12 @@ export function useOverlayParam(key: string) {
   const navigate = useNavigate()
   // Set on the history entry this overlay pushed, so closing can step back over it.
   const opened = (location.state as { opened?: unknown } | null)?.opened === key
+  // Stepping back lands on popstate, a moment later; until then the overlay is still up, and a
+  // second tap would step back again, off the screen behind it.
+  const steppingBack = useRef(false)
+  useEffect(() => {
+    steppingBack.current = false
+  }, [location.key])
 
   const write = (next: URLSearchParams, replace: boolean, pushed: boolean) =>
     setParams(next, { replace, state: pushed ? { opened: key } : undefined, preventScrollReset: true })
@@ -37,6 +44,11 @@ export function useOverlayParam(key: string) {
       write(next, true, opened)
     },
     // Opened from a link there is no step to take back.
-    close: (drop?: readonly string[]) => (opened ? navigate(-1) : go(null, true, false, drop)),
+    close: (drop?: readonly string[]) => {
+      if (!opened) return go(null, true, false, drop)
+      if (steppingBack.current) return
+      steppingBack.current = true
+      return navigate(-1)
+    },
   }
 }
