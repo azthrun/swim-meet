@@ -3,6 +3,7 @@ import { useEffect, useId, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import {
+  ConvertedTimes,
   CourseBadge,
   Drop,
   PendingMark,
@@ -414,6 +415,8 @@ export function SwimmerResults() {
                 </span>
               )}
             </span>
+            {best ? <ConvertedTimes eventId={id} cs={best.timeCs} lookups={lookups} /> : null}
+            {points.length === 0 ? null : <span className="type-caption text-muted">{m.conversionNote}</span>}
             {points.length === 0 ? (
               <p className="type-caption text-muted">{m.noChartYet}</p>
             ) : (
@@ -436,11 +439,19 @@ export function SwimmerResults() {
           />
         </button>
         <ol id={historyId} hidden={!historyOpen}>
-          {newestFirst(detailsEntries).map((entry) => (
-            <li key={entry.id} className="border-t border-hairline py-sm first:border-t-0 first:pt-0">
-              {eventRow(entry, relay, true)}
-            </li>
-          ))}
+          {newestFirst(detailsEntries).map((entry) => {
+            // Only a time that was simply swum is worth converting.
+            const time = entry.result?.status_code === SWUM ? shownTime(entry) : null
+            return (
+              <li
+                key={entry.id}
+                className="flex flex-col gap-xs border-t border-hairline py-sm first:border-t-0 first:pt-0"
+              >
+                {eventRow(entry, relay, true)}
+                {time ? <ConvertedTimes eventId={entry.event_id} cs={time.cs} lookups={lookups} /> : null}
+              </li>
+            )
+          })}
         </ol>
       </Modal>
     )

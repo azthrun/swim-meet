@@ -16,6 +16,7 @@ import { useCallback } from 'react'
 import { useLookups, type Lookups, type Meet, type Result } from '../data/queries'
 import { useI18n } from '../i18n/I18nContext'
 import type { PersonalBestBadge as Badge } from '../lib/entries'
+import { conversionsOf } from '../lib/courseConversion'
 import { SWUM } from '../lib/personalBests'
 import { DQ, resultOfDraft, type PendingResult } from '../lib/results'
 import { formatDrop, formatTime } from '../lib/time'
@@ -70,6 +71,24 @@ export function usePendingLabel() {
     (save: Pick<PendingResult, 'eventId' | 'draft' | 'label'>) =>
       lookups && save.eventId !== undefined ? resultLabel(save.eventId, resultOfDraft(save.draft)) : save.label,
     [lookups, resultLabel],
+  )
+}
+
+/** "≈ SCM 1:39.90  ≈ LCM 1:41.50". The event is named only where its distance changes, as 500 yards to 400 m does. */
+export function ConvertedTimes({ eventId, cs, lookups }: { eventId: number; cs: number; lookups: Lookups }) {
+  const { name } = useI18n()
+  const event = lookups.event.get(eventId)
+  const conversions = event ? conversionsOf(cs, event, lookups.events) : []
+  if (!event || conversions.length === 0) return null
+  return (
+    <span className="flex flex-wrap gap-x-sm type-caption tabular text-muted">
+      {conversions.map(({ course, distance, cs: converted }) => (
+        <span key={course}>
+          ≈ {course} {distance === event.distance ? '' : `${distance} ${name(lookups.stroke.get(event.stroke_code))} `}
+          {formatTime(converted)}
+        </span>
+      ))}
+    </span>
   )
 }
 

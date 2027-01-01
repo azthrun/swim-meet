@@ -71,6 +71,7 @@ export const zh: Messages = {
   showDetailsNamed: '查看详情：{event}',
   noChartYet: '成绩还不够，暂无成绩图。',
   allResultsCount: '全部成绩（{count}）',
+  conversionNote: '≈ 后为换算到其他泳池的估算成绩，不能用于报名。',
   relaysNeverCount: '接力成绩不计入个人最佳。',
 
   course: '泳池',

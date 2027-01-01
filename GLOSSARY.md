@@ -58,6 +58,10 @@ _Avoid_: PB time, best time, record
 **Provisional personal best**:
 A live time that would be a personal best if it becomes official.
 
+**Converted time**:
+An estimate of what a time is worth in another course, such as SCY 1:30.00 as LCM 1:41.50. Worked out on screen, never stored, and never a personal best or an entry time.
+_Avoid_: Equivalent time
+
 **Motivational standard**:
 A USA Swimming time cut (B through AAAA) for an event, age group, and gender.
 _Avoid_: Time standard, cut, level

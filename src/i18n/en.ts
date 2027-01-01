@@ -74,6 +74,7 @@ export const en = {
   showDetailsNamed: 'Show details: {event}',
   noChartYet: 'Not enough swims to chart yet.',
   allResultsCount: 'All results ({count})',
+  conversionNote: 'Times after ≈ are estimates for other courses, not for meet entry.',
   relaysNeverCount: 'Relays never count as personal bests.',
 
   course: 'Course',
