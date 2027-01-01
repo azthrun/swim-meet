@@ -46,7 +46,8 @@ Header: swimmer name. Three tabs.
 ### 2c. Personal bests
 
 - One grid per course. Rows: stroke. Columns: distance. Cell: best time, date. Empty cells stay blank.
-- Tapping a cell opens that event's history (same as Results grouped by event, filtered).
+- On a phone (below 768px) the grid becomes a list grouped by stroke, one row per event: distance, time, date, standard. Events never swum are listed as "No record". Nothing scrolls sideways.
+- Tapping a cell or a row with a time opens that event's history (same as Results grouped by event, filtered).
 
 ### Swimmer settings **(editor, owner only)**
 
